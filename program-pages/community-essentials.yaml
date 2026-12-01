@@ -1,0 +1,49 @@
+# Community Essentials on Astrona
+# Synced to the content service by astrona-svc-content-sync on merge to main.
+# Field reference: schema/program-page.schema.json
+#
+# Tools the Cloud Native community uses every day that do not belong to a
+# foundation or a single vendor's program. Add an entry under `entries:`; an
+# icon goes in astrona-web's public/community-essentials/ and is referenced as
+# /community-essentials/<file>.png (optional: a card without an icon is fine).
+
+kind: landscape
+title: Community Essentials on Astrona
+status: published
+sort_order: 6
+seo_title: Community Essentials
+seo_description: >-
+  The everyday tools the Cloud Native community relies on that sit outside any foundation: terminal
+  helpers, log tailers and data wranglers worth knowing.
+intro: >-
+  Not every tool you reach for every day lives in the CNCF, OpenSSF or Apache landscapes. Many of the
+  ones Astronauts use most are community projects with no foundation behind them. This page gathers
+  them in one place.
+lead: >-
+  Community-built tools that most Cloud Native engineers end up using, whatever foundation their
+  platform comes from.
+entries_heading: Community Tools You Can Learn
+entries:
+- name: k9s
+  status: upcoming
+  detail: >-
+    Terminal UI for Kubernetes clusters: browse, filter and act on resources without typing a kubectl
+    command for each step.
+- name: kubectx and kubens
+  status: upcoming
+  detail: >-
+    Switch between Kubernetes contexts and namespaces with one short command instead of editing
+    kubeconfig flags.
+- name: stern
+  status: upcoming
+  detail: >-
+    Tail the logs of many pods and containers at once, matched by name or label, with each source
+    coloured.
+- name: jq
+  status: upcoming
+  detail: >-
+    Command-line JSON processor: filter, reshape and extract fields from API and kubectl output.
+- name: yq
+  status: upcoming
+  detail: >-
+    The same idea as jq for YAML: read and edit manifests and config files from the shell.
