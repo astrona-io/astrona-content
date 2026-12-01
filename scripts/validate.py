@@ -227,6 +227,16 @@ for path in partner_files:
         errors.append(f"{rel}: {where}: {err.message}")
 partner_slugs = {p.stem for p in partner_files}
 REQUIREMENTS = ("account", "subscription")
+locks_schema = jsonschema.Draft202012Validator(json.loads((ROOT / "schema" / "course-locks.schema.json").read_text()))
+
+
+def github_repo(url):
+    """"owner/name" (lower case) of a GitHub repository URL, or None."""
+    match = re.fullmatch(
+        r"(?:https://github\.com/|git@github\.com:|ssh://git@github\.com/)([^/\s]+/[^/\s]+?)(?:\.git)?/?",
+        str(url or "").strip(),
+    )
+    return match.group(1).lower() if match else None
 
 # ------------------------------------------------------------------ courses --
 COURSES = ROOT / "courses"
@@ -263,7 +273,18 @@ for path in course_files:
                 errors.append(f"{where}: requires lists {', '.join(REQUIREMENTS)}")
             if len(str(entry.get("note") or "")) > 300:
                 errors.append(f"{where}: note is at most 300 characters")
+        # locks: repositories read from a released OCI artifact, pinned by digest.
+        if "locks" in course:
+            locks = course["locks"]
+            for err in locks_schema.iter_errors(locks):
+                where = "/".join(str(p) for p in err.absolute_path)
+                errors.append(f"{rel}: locks{'/' + where if where else ''}: {err.message}")
+            locked = [github_repo(e.get("repository")) for e in locks if isinstance(e, dict)] if isinstance(locks, list) else []
+            for dupe in sorted({r for r in locked if r and locked.count(r) > 1}):
+                errors.append(f"{rel}: locks: github.com/{dupe} is locked twice")
         continue
+    if course.get("locks"):
+        errors.append(f"{rel}: locks are for track courses (the repositories they read)")
     if course.get("partner_content"):
         errors.append(f"{rel}: partner_content is for track courses (it names stage repositories)")
     if not course.get("title"):

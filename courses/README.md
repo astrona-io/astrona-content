@@ -77,6 +77,39 @@ account" / "Partner · needs a subscription"), the course page, the lesson and
 `/partners` show it. A page can add its own need in its front matter
 (`requires: [account]`).
 
+### Locked versions
+
+Alpha and beta content follows the git branch: a push to a stage repository
+changes the course. A released version is locked instead: the course reads an
+immutable OCI artifact the repository's release workflow published, pinned by
+digest.
+
+```yaml
+track:
+  repository: https://github.com/astrona-io/ATP007
+locks:
+  - repository: https://github.com/astrona-io/ATS031   # a repository this course reads
+    oci: ghcr.io/astrona-io/courses/ats031:0.1.0@sha256:fe999fea48357b5648fca831aec46ea402e00fdd1bdae4564df759c24199a6d6
+```
+
+- `oci` is `ghcr.io/<name>:<version>@sha256:<64 hex>`. The **digest is
+  required** and is what is pulled; the version must match the artifact's own.
+  Only public ghcr.io packages.
+- A lock may name a stage repository or the track repository; repositories
+  without one follow their branch. A lock for a repository the course does not
+  read fails the course. Only track courses take `locks`.
+- The pin is the gate: what is pinned here is what the site shows. To release,
+  publish a GitHub release `vX.Y.Z` in the training repository (its release
+  workflow pushes the artifact and prints the reference with its digest), make
+  the package public, then open a PR here that sets or bumps the entry. To roll
+  back, pin the earlier digest; to follow git again, remove the entry.
+- If the artifact cannot be pulled or does not match (digest, artifact type,
+  source repository), the course keeps its previous content and the sync reports
+  the error. It never falls back to the branch.
+
+`schema/course-locks.schema.json` is the shape; the content sync's
+`docs/oci-locked-versions.md` has the checks and the history it records.
+
 ## Courses written out here
 
 One file per course: `courses/<slug>.yaml`; the file name is its URL slug
