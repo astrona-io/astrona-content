@@ -5,7 +5,7 @@ status: in_test
 pass_score: 67
 max_breaks: 3
 # A hands-on exam: 15-20 labs drawn by domain weight, two hours, on four kind
-# clusters the student's machine builds before the clock starts. It stays
+# clusters the astronaut's machine builds before the clock starts. It stays
 # unavailable until enough CKS labs set examScope and fit the cluster profile.
 # Each cluster has one control plane and one worker on kind's default CNI,
 # kindnet (no cni addon): about 1700 MiB each, 6.6 GiB for four.
