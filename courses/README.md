@@ -18,6 +18,24 @@ to an image (SVG or PNG, square). Set it for a course with no certification
 badge, such as Harbor or Tekton. Without it the site shows the certification's
 badge, else the course's code.
 
+### Group, badge, prerequisites and order
+
+A track course may say where it sits in the catalog:
+
+```yaml
+group: Core Concepts               # the catalog group it is listed under (up to 80 characters)
+badge: Community essential         # a short tag on its card and course page (up to 40 characters)
+prerequisites:                     # courses to take first: other files under courses/
+  - linux-fundamentals
+sort_order: 20                     # order in its group; groups follow their lowest sort_order
+```
+
+All four are optional and go to the course's details. The site lists grouped
+courses as a path above the full course list, shows the badge as a tag, and
+lists the prerequisites on the course page ("Start after"). The badge says what
+kind of project it is: `CNCF Graduated`, `CNCF Incubating`, `CNCF Sandbox`, or
+`Community essential` (a widely used basic every beginner needs).
+
 A track's `path.yaml` (`kind: TrainingPath`) lists stages; each stage is one
 exam domain and points at a repository with an `astrona.yaml` (an Astrona
 training series, `ATSxxx`, or a third-party one). The content sync turns each

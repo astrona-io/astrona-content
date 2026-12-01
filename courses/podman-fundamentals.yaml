@@ -1,0 +1,19 @@
+# Course track: Podman Fundamentals
+# The course lives in its track repository — one section per domain, built
+# from ATS142–ATS147. There is no certification exam, so the track has no exam_key.
+# Change the content there; this file only says where it is and how it is shown.
+#
+# Released as alpha: listed with an Alpha badge while the material settles.
+# Podman joined the CNCF Sandbox on 21 January 2025.
+track:
+  repository: https://github.com/astrona-io/ATP027
+  ref: main
+status: published
+maturity: alpha
+logo_url: https://raw.githubusercontent.com/cncf/artwork/main/projects/podman-container-tools/icon/color/podman-icon-color.svg
+group: Essential Tools
+badge: CNCF Sandbox
+prerequisites:
+  - linux-fundamentals
+  - git-fundamentals
+sort_order: 60

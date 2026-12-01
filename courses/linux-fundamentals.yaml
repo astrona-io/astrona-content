@@ -1,0 +1,15 @@
+# Course track: Linux Fundamentals
+# The course lives in its track repository — one section per domain, built
+# from ATS148–ATS153. There is no certification exam, so the track has no exam_key.
+# Change the content there; this file only says where it is and how it is shown.
+#
+# Released as alpha: listed with an Alpha badge while the material settles.
+# Linux is not a CNCF project, so it carries the Community essential badge.
+track:
+  repository: https://github.com/astrona-io/ATP028
+  ref: main
+status: published
+maturity: alpha
+group: Core Concepts
+badge: Community essential
+sort_order: 10

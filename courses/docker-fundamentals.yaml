@@ -1,0 +1,18 @@
+# Course track: Docker Fundamentals
+# The course lives in its track repository — one section per domain, built
+# from ATS136–ATS141. There is no certification exam, so the track has no exam_key.
+# Change the content there; this file only says where it is and how it is shown.
+#
+# Released as alpha: listed with an Alpha badge while the material settles.
+# Docker is not a CNCF project (its runtime, containerd, is), so it carries the Community essential badge.
+track:
+  repository: https://github.com/astrona-io/ATP026
+  ref: main
+status: published
+maturity: alpha
+group: Essential Tools
+badge: Community essential
+prerequisites:
+  - linux-fundamentals
+  - git-fundamentals
+sort_order: 50

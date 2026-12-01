@@ -1,0 +1,17 @@
+# Course track: Git Fundamentals
+# The course lives in its track repository — one section per domain, built
+# from ATS130–ATS135. There is no certification exam, so the track has no exam_key.
+# Change the content there; this file only says where it is and how it is shown.
+#
+# Released as alpha: listed with an Alpha badge while the material settles.
+# Git is not a CNCF project, so it carries the Community essential badge.
+track:
+  repository: https://github.com/astrona-io/ATP025
+  ref: main
+status: published
+maturity: alpha
+group: Essential Tools
+badge: Community essential
+prerequisites:
+  - linux-fundamentals
+sort_order: 40

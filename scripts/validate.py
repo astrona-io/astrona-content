@@ -5,7 +5,9 @@ Program pages: schema, file-name slugs, and child keys the sync matches on.
 Knowledge hub: the folder layout, front matter, unique slugs, section codes
 and colours, entry order and certifications, and related groups that only name
 articles which exist. Exams: the layout, unique domains,
-weights adding up to 100, and the shape of a `lab_exam` block.
+weights adding up to 100, and the shape of a `lab_exam` block. Courses: the
+track pointer, partner material, locks, and the catalog placement (group,
+badge, prerequisites that name course files, sort_order).
 
     python3 scripts/validate.py          # needs PyYAML and jsonschema
 """
@@ -257,6 +259,25 @@ for path in course_files:
             errors.append(f"{rel}: track.repository must be a GitHub repository URL")
         if course.get("status", "draft") not in ("draft", "published", "archived"):
             errors.append(f"{rel}: status must be draft, published or archived")
+        # Placement in the catalog: a group, a badge, the courses to take first, the order.
+        for name, limit in (("group", 80), ("badge", 40)):
+            if name in course and not (isinstance(course[name], str) and 0 < len(course[name].strip()) <= limit):
+                errors.append(f"{rel}: {name} is text of 1 to {limit} characters")
+        if "sort_order" in course and not (is_int(course["sort_order"]) and course["sort_order"] >= 0):
+            errors.append(f"{rel}: sort_order is a whole number, 0 or more")
+        if "prerequisites" in course:
+            prerequisites = course["prerequisites"]
+            if not isinstance(prerequisites, list) or not all(isinstance(p, str) for p in prerequisites):
+                errors.append(f"{rel}: prerequisites is a list of course slugs (file names under courses/)")
+            else:
+                course_slugs = {p.stem for p in course_files if p.parent == COURSES and p.suffix in (".yaml", ".yml")}
+                for slug in prerequisites:
+                    if slug == path.stem:
+                        errors.append(f"{rel}: a course cannot be its own prerequisite")
+                    elif slug not in course_slugs:
+                        errors.append(f"{rel}: prerequisite {slug!r} is not a file under courses/")
+                for dupe in sorted({p for p in prerequisites if prerequisites.count(p) > 1}):
+                    errors.append(f"{rel}: prerequisite {dupe!r} is listed twice")
         for number, entry in enumerate(course.get("partner_content") or [], 1):
             where = f"{rel}: partner_content {number}"
             if not isinstance(entry, dict):

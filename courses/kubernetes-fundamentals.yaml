@@ -1,0 +1,26 @@
+# Course track: Kubernetes Fundamentals
+# The course lives in its track repository — one section per domain, built
+# from ATS164–ATS169. There is no certification exam, so the track has no exam_key.
+# Change the content there; this file only says where it is and how it is shown.
+#
+# Released as alpha: listed with an Alpha badge while the material settles.
+# The first course of the Kubernetes & CNCF group: the bridge from the Core
+# Concepts and Essential Tools courses into the CNCF certification tracks. It is
+# not KCNA preparation. It carries the Community essential badge like the other
+# beginner courses; Podman alone carries its CNCF badge.
+track:
+  repository: https://github.com/astrona-io/ATP031
+  ref: main
+status: published
+maturity: alpha
+logo_url: https://raw.githubusercontent.com/cncf/artwork/main/projects/kubernetes/icon/color/kubernetes-icon-color.svg
+group: Kubernetes & CNCF
+badge: Community essential
+prerequisites:
+  - linux-fundamentals
+  - networking-fundamentals
+  - yaml-config-fundamentals
+  - git-fundamentals
+  - docker-fundamentals
+  - podman-fundamentals
+sort_order: 70

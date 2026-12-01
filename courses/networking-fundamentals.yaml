@@ -1,0 +1,16 @@
+# Course track: Networking Fundamentals
+# The course lives in its track repository — one section per domain, built
+# from ATS154–ATS159. There is no certification exam, so the track has no exam_key.
+# Change the content there; this file only says where it is and how it is shown.
+#
+# Released as alpha: listed with an Alpha badge while the material settles.
+track:
+  repository: https://github.com/astrona-io/ATP029
+  ref: main
+status: published
+maturity: alpha
+group: Core Concepts
+badge: Community essential
+prerequisites:
+  - linux-fundamentals
+sort_order: 20
