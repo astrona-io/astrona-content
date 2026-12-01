@@ -2,13 +2,13 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/astrona-io/astrona-content/schema/program-page.schema.json",
   "title": "Program page",
-  "description": "One landscape, certification-path or learning-path page on astrona.io. The file name (without .yaml) is the page's slug and URL. List order is the order on the page.",
+  "description": "One landscape or certification-path page on astrona.io. The file name (without .yaml) is the page's slug and URL. List order is the order on the page.",
   "type": "object",
   "additionalProperties": false,
   "required": ["kind", "title"],
   "properties": {
     "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 120, "description": "Optional; must equal the file name when set." },
-    "kind": { "enum": ["landscape", "certification_path", "learning_path"], "description": "learning_path: an ordered path through courses (Foundation): its entries are the steps, in order, and link to /courses/<slug>." },
+    "kind": { "enum": ["landscape", "certification_path"] },
     "title": { "type": "string", "minLength": 1, "maxLength": 200 },
     "status": { "enum": ["draft", "published"], "default": "draft", "description": "draft pages are not shown on the site." },
     "sort_order": { "type": "integer", "minimum": 0, "default": 0, "description": "Order among pages of the same kind (menus, footer)." },
@@ -36,7 +36,7 @@
     },
     "entries": {
       "type": "array",
-      "description": "The cards: certifications on a path, projects on a landscape, courses on a learning path (in path order). Matched across syncs by key, else short_name, else name.",
+      "description": "The cards: certifications on a path, projects on a landscape. Matched across syncs by key, else short_name, else name.",
       "items": {
         "type": "object",
         "additionalProperties": false,

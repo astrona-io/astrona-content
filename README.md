@@ -44,7 +44,7 @@ content sync service's `KINDS` registry (folder → parser → owning service).
 ## A page
 
 ```yaml
-kind: certification_path        # or: landscape, learning_path
+kind: certification_path        # or: landscape
 title: Kubestronaut Path
 status: published               # draft pages are not shown
 sort_order: 0                   # order among pages of the same kind
@@ -63,10 +63,6 @@ entries:                        # the cards, in order
   - name: FluxCD               # on a landscape
     status: upcoming            # renders "Upcoming" instead of a link
 ```
-
-A `learning_path` (the Foundation path, `/foundation`) is Astrona's own order
-through a set of courses: its entries are the steps, in order, each linking to
-`/courses/<slug>`; the site draws them as a numbered path.
 
 Fields you leave out take their defaults (`status: available`,
 `is_active: true` for entries). A certification path Astrona groups itself

@@ -1,5 +1,4 @@
-# Course track: Networking Fundamentals — part of the Foundation learning path
-# (program-pages/foundation.yaml).
+# Course track: Networking Fundamentals
 # The course lives in its track repository — one section per domain, built
 # from ATS154–ATS159. There is no certification exam, so the track has no exam_key.
 # Change the content there; this file only says where it is and how it is shown.
@@ -13,7 +12,7 @@ track:
 status: published
 maturity: draft
 group: Core Concepts
-badge: Foundation concept
+badge: Community essential
 prerequisites:
   - linux-fundamentals
 sort_order: 20
