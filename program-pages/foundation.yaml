@@ -17,10 +17,10 @@ status: draft
 sort_order: 0
 seo_title: Foundation Path for Cloud Native Beginners
 seo_description: >-
-  New to cloud native? Seven short beginner courses on Linux, networking, YAML, Git, Docker, Podman
+  New to Cloud Native? Seven short beginner courses on Linux, networking, YAML, Git, Docker, Podman
   and Kubernetes, with hands-on labs and quizzes, free on Astrona.
 intro: >-
-  New to cloud native? Start here. Seven short courses take you from your first terminal command to
+  New to Cloud Native? Start here. Seven short courses take you from your first terminal command to
   running apps on Kubernetes.
 lead: >-
   Kubernetes expects you to already know Linux, networking, YAML, Git and containers. Most beginners
@@ -31,7 +31,7 @@ entries_heading: Seven courses, in this order
 highlights:
 - title: Core Concepts
   detail: >-
-    Linux, Networking, and YAML & Config: the ideas every cloud native tool is built on. Each carries
+    Linux, Networking, and YAML & Config: the ideas every Cloud Native tool is built on. Each carries
     the badge "Foundation concept".
 - title: Essential Tools
   detail: >-
