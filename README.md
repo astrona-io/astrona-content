@@ -185,7 +185,7 @@ certification:
 
 An exam file may add a `lab_exam` block: the exam then offers a hands-on exam,
 a timed set of labs drawn by domain weight from the training repositories
-(`astrona-io/ATS*`) and run on the student's machine.
+(`astrona-io/ATS*`) and run on the astronaut's machine.
 
 ```yaml
 lab_exam:
@@ -289,7 +289,7 @@ belongs in many pages is written once — for example
 `<!-- astrona:playground:renew -->` shows how `astrona run renew` gives a running
 playground its full time limit again, and `<!-- astrona:playground:destroy -->`
 — typically on a module's summary page — shows how `astrona destroy` ends the
-playground, frees the machine and logs its time before the student moves on.
+playground, frees the machine and logs its time before the astronaut moves on.
 Snippets are Jinja with the same `training`, `certification` and `sections` as
 the Course Introduction; front matter is only for notes. On GitHub the marker is
 an invisible comment. An unknown snippet stays a comment and is named in the
@@ -301,7 +301,7 @@ A snippet can sit in a card with an animation beside it by wrapping its text:
 
 ## Achievements (`achievements/`)
 
-Each file is one achievement in the student's **flight log**
+Each file is one achievement in the astronaut's **flight log**
 (`/account/flight-log`), shown as a mission patch — tickets are kept for the
 certification programs. The dashboard shows the three closest to being earned
 and the twelve earned last (Explore shows the rest):
@@ -316,7 +316,7 @@ rule: { kind: labs_passed, at_least: 10 }
 ```
 
 Rule kinds, all worked out from data the services already keep (nothing is stored
-per student for a ticket): `lessons_completed` (different lessons finished, each once),
+per astronaut for a ticket): `lessons_completed` (different lessons finished, each once),
 `updated_lessons_read` (a lesson finished again after its text changed — once per
 update, to bring readers back to what changed), `sections_completed`, `courses_completed` (every lesson
 done; `course: <slug>` narrows it to one course, by its file name under `courses/`),
@@ -329,9 +329,9 @@ time — a lab counts once it passes), `cockpit_hours` (labs and playgrounds tog
 `mock_exams` (multiple-choice exams; `level`, `exam` and `passed` narrow it),
 `lab_exams` (graded full hands-on lab exams; `exam`, `passed` and `min_score` narrow
 it), `streak_days` (best streak), and the social ones from the timeline:
-`likes_given` (likes you gave on other students' events), `comments_written`
-(comments you wrote on other students' events, replies included), `replies_written`
-(replies to another student's comment), `likes_received` (likes from others on your
+`likes_given` (likes you gave on other astronauts' events), `comments_written`
+(comments you wrote on other astronauts' events, replies included), `replies_written`
+(replies to another astronaut's comment), `likes_received` (likes from others on your
 events), `comments_received` (comments from others on your events), `followers`
 (followers visible now — public profile, not blocked), `event_likes` (most likes from
 others on any one of your events) and `event_comments` (most comments from others on

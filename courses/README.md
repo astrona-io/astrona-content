@@ -55,7 +55,7 @@ on a course): those keep it off the site altogether.
 ### Partner material
 
 A stage may point at a partner's repository. Learning from it is free; running
-it may not be. Say so in the course file, so the site can tell students before
+it may not be. Say so in the course file, so the site can tell astronauts before
 they start:
 
 ```yaml

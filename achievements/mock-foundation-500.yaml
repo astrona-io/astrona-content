@@ -1,4 +1,4 @@
-# A mission patch in the student's flight log (/account/flight-log, a glance on the dashboard). It is worked out from
+# A mission patch in the astronaut's flight log (/account/flight-log, a glance on the dashboard). It is worked out from
 # data the site already has; see README "Achievements" for the rule kinds.
 title: "Foundation: 500 Flights"
 how: "Finish 500 multiple-choice exams at the Foundation level, any exam. Mixed-level runs do not count here."

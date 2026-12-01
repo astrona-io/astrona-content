@@ -1,7 +1,7 @@
 # Exam-ready labs
 
 A hands-on exam draws 15 to 20 labs from the training repositories
-(`astrona-io/ATS*`) and runs them on a few kind clusters that the student's
+(`astrona-io/ATS*`) and runs them on a few kind clusters that the astronaut's
 machine builds before the clock starts. Several labs share one cluster, and a
 lab no longer gets a cluster named after itself. A lab written for lab mode
 only breaks there in four ways:
@@ -10,7 +10,7 @@ only breaks there in four ways:
   cluster overwrite each other;
 - its scripts refuse to run unless the context is `kind-astro-<lab>`, or they
   hardcode node container names and `podman`;
-- it has one validation script, so a student who fixes four of five findings
+- it has one validation script, so an astronaut who fixes four of five findings
   gets nothing;
 - the exam cannot tell how long the task takes.
 
@@ -114,16 +114,16 @@ instead. A lab that never touches a node needs only the context variable.
 
 `question.md`, every solution file and the prerequisites keep the lab mode block
 (`export KUBECONFIG="$(astrona kubeconfig <lab>)"` and the two node names):
-that is what a student types in lab mode. The exam shows its own header with
+that is what an astronaut types in lab mode. The exam shows its own header with
 the context and node names.
 
 ### 3. One grader per outcome, with points
 
 Split the grade into the outcomes the task asks for, one grader each, as
-ATS020 does. A student who gets three of five right earns three outcomes'
+ATS020 does. An astronaut who gets three of five right earns three outcomes'
 points.
 
-- An outcome is something the task asks the student to change: a file mode,
+- An outcome is something the task asks the astronaut to change: a file mode,
   a flag, a policy that allows one path. Name it in kebab-case after what it
   checks (`kubelet-file-modes`, `tls-min-version`).
 - Every outcome fails on the starting state. A check that already passes at
@@ -249,7 +249,7 @@ testing:
 
 - `testing/verify-start.sh` runs every `validation/validate-*.sh` and fails
   unless each one exits nonzero with a `FAIL:` line. It prints each outcome's
-  reason, so the log shows what a student sees on an untouched lab.
+  reason, so the log shows what an astronaut sees on an untouched lab.
 - `solution/apply.sh` applies the reference solution.
 - `testing/wait-solved.sh` retries the whole grade for up to two minutes, so a
   restarted kubelet or API server has answered before astrona runs the
@@ -273,7 +273,7 @@ Allow about 12 minutes for the tasks.
 
 A range (`Allow 10–15 minutes for the tasks.`) is fine; the content sync
 takes the upper bound as the lab's exam time. It is how long a prepared
-student needs in the exam, reading included, not the lab mode
+astronaut needs in the exam, reading included, not the lab mode
 `estimated_duration` (which covers learning). Be honest: count the commands
 in `solution.md`, add the waits (a kubelet or API server restart is one to two
 minutes), and round up. A lab over 20 minutes cannot join an exam; split the
@@ -368,7 +368,7 @@ UI, `kubectl` and Helm), write one file per approach next to `config.yaml`:
   then the rest by title. `summary` is one sentence shown under the title.
 - Each solution covers the whole task from start to finish, setup to the last
   `astrona submit`, on its own. Never write "do steps 1 to 3 from the
-  terminal solution, then": a student reads one file.
+  terminal solution, then": an astronaut reads one file.
 - `config.yaml` does not list the solution files; astrona finds them. The
   `solution/` folder (`apply.sh` and the manifests `testing.init` runs) is a
   different thing and stays as it is.
