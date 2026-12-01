@@ -1,8 +1,10 @@
-# Preparation only. Merge after the path and every stage repository are available.
+# Course track: Certified Kubernetes Network Engineer (CKNE).
+# The course itself lives in its track repository — one section per exam
+# domain, built from ATS083–ATS087. Change the content there; this file only
+# says where it is and how it is shown.
 track:
   repository: https://github.com/astrona-io/ATP017
   ref: main
 status: published
 maturity: alpha
 exam_key: ckne
-description: Preparation for CKNE, currently under development. Curriculum is provisional.
