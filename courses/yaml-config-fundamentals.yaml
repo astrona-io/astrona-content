@@ -1,0 +1,19 @@
+# Course track: YAML & Config Fundamentals — part of the Foundation learning path
+# (program-pages/foundation.yaml).
+# The course lives in its track repository — one section per domain, built
+# from ATS160–ATS163. There is no certification exam, so the track has no exam_key.
+# Change the content there; this file only says where it is and how it is shown.
+#
+# Not released: maturity draft keeps it out of the catalog, search and the
+# sitemap, and its pages answer 404 in production. Set maturity: alpha once
+# the course's content pull requests are merged.
+track:
+  repository: https://github.com/astrona-io/ATP030
+  ref: main
+status: published
+maturity: draft
+group: Core Concepts
+badge: Foundation concept
+prerequisites:
+  - linux-fundamentals
+sort_order: 30

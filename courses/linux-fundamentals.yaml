@@ -1,0 +1,18 @@
+# Course track: Linux Fundamentals — part of the Foundation learning path
+# (program-pages/foundation.yaml).
+# The course lives in its track repository — one section per domain, built
+# from ATS148–ATS153. There is no certification exam, so the track has no exam_key.
+# Change the content there; this file only says where it is and how it is shown.
+#
+# Not released: maturity draft keeps it out of the catalog, search and the
+# sitemap, and its pages answer 404 in production. Set maturity: alpha once
+# the course's content pull requests are merged.
+# Linux is not a CNCF project, so the badge says it is a foundation concept.
+track:
+  repository: https://github.com/astrona-io/ATP028
+  ref: main
+status: published
+maturity: draft
+group: Core Concepts
+badge: Foundation concept
+sort_order: 10
