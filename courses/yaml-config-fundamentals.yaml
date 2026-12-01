@@ -3,14 +3,12 @@
 # from ATS160–ATS163. There is no certification exam, so the track has no exam_key.
 # Change the content there; this file only says where it is and how it is shown.
 #
-# Not released: maturity draft keeps it out of the catalog, search and the
-# sitemap, and its pages answer 404 in production. Set maturity: alpha once
-# the course's content pull requests are merged.
+# Released as alpha: listed with an Alpha badge while the material settles.
 track:
   repository: https://github.com/astrona-io/ATP030
   ref: main
 status: published
-maturity: draft
+maturity: alpha
 group: Core Concepts
 badge: Community essential
 prerequisites:
