@@ -13,6 +13,7 @@ track:
   ref: main
 status: published
 maturity: draft
+logo_url: https://raw.githubusercontent.com/cncf/artwork/main/projects/podman-container-tools/icon/color/podman-icon-color.svg
 group: Essential Tools
 badge: CNCF Sandbox
 prerequisites:

@@ -86,6 +86,7 @@ entries:
     essential.
 - name: Podman Fundamentals
   href: /courses/podman-fundamentals
+  icon_url: https://raw.githubusercontent.com/cncf/artwork/main/projects/podman-container-tools/icon/color/podman-icon-color.svg
   status: upcoming
   detail: >-
     Run rootless containers and pods, turn them into Kubernetes YAML, and run them as services. 6
