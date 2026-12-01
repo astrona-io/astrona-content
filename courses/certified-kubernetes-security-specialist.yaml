@@ -2,6 +2,10 @@
 track:
   repository: https://github.com/astrona-io/ATP007
   ref: main
+# Cluster Setup reads the released ATS031 0.1.0, not its main branch.
+locks:
+  - repository: https://github.com/astrona-io/ATS031
+    oci: ghcr.io/astrona-io/courses/ats031:0.1.0@sha256:fe999fea48357b5648fca831aec46ea402e00fdd1bdae4564df759c24199a6d6
 status: published
 maturity: alpha
 exam_key: cks
