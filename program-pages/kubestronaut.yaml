@@ -63,7 +63,6 @@ entries:
 - name: Certified Kubernetes Network Engineer
   short_name: CKNE
   href: /exams/ckne
-  status: upcoming
   detail: >-
-    Kubernetes networking certification in development by CNCF and Linux Foundation Education. Not yet
-    part of the official Kubestronaut requirements.
+    Build, secure, and troubleshoot cluster networking: CNI, Services and DNS, Gateway API, network policy,
+    and observability. Not part of the official Kubestronaut requirements.
