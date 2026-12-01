@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Course locks",
+  "description": "A track course's `locks`: repositories the course reads from a released, immutable OCI artifact pinned by digest instead of a git branch. The content sync verifies the manifest digest, the artifact type and the layer digest; a lock that cannot be read fails that course (it keeps its previous content) and never falls back to git. See courses/README.md.",
+  "type": "array",
+  "maxItems": 50,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["repository", "oci"],
+    "properties": {
+      "repository": {
+        "description": "The GitHub repository this lock is for: one the course reads (a stage repository of the track, or the track repository itself).",
+        "type": "string",
+        "pattern": "^(https://github\\.com/|git@github\\.com:|ssh://git@github\\.com/)[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}?(\\.git)?/?$"
+      },
+      "oci": {
+        "description": "The released artifact: <registry>/<name>:<version>@sha256:<64 hex>. The digest is required and is what is pulled; the version tag must match the artifact's org.opencontainers.image.version. Only public packages on ghcr.io.",
+        "type": "string",
+        "pattern": "^ghcr\\.io/[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*(?:/[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*)*(?::[A-Za-z0-9_][A-Za-z0-9_.-]{0,127})?@sha256:[a-f0-9]{64}$",
+        "examples": [
+          "ghcr.io/astrona-io/courses/ats031:0.1.0@sha256:fe999fea48357b5648fca831aec46ea402e00fdd1bdae4564df759c24199a6d6"
+        ]
+      }
+    }
+  }
+}
