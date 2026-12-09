@@ -3,7 +3,7 @@
 # Sources: https://aws.amazon.com/certification/certified-devops-engineer-professional/
 #          https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html
 long_name: AWS Certified DevOps Engineer - Professional
-status: draft
+status: in_test
 pass_score: 75
 max_breaks: 3
 certification:

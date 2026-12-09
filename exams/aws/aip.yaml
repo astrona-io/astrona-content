@@ -5,7 +5,7 @@
 #          https://aws.amazon.com/certification/recertification/ (renewal adds 3 years; the
 #          certification page itself states no validity)
 long_name: AWS Certified Generative AI Developer - Professional
-status: draft
+status: in_test
 pass_score: 75
 max_breaks: 3
 certification:

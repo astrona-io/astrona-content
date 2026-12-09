@@ -10,7 +10,7 @@
 # (50 scored, 15 unscored) per the guide. When AWS announces general availability, set the MLA-C02
 # version status to current (and recheck duration and price).
 long_name: AWS Certified Machine Learning Engineer - Associate
-status: draft
+status: in_test
 pass_score: 72
 max_breaks: 3
 certification:

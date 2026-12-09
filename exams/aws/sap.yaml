@@ -4,7 +4,7 @@
 #          https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
 #          https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html
 long_name: AWS Certified Solutions Architect - Professional
-status: draft
+status: in_test
 pass_score: 75
 max_breaks: 3
 certification:

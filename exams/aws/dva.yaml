@@ -4,7 +4,7 @@
 #          https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html
 #          https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html
 long_name: AWS Certified Developer - Associate
-status: draft
+status: in_test
 pass_score: 72
 max_breaks: 3
 certification:

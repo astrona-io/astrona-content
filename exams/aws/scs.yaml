@@ -4,7 +4,7 @@
 #          https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html
 #          https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-appendix-b.html
 long_name: AWS Certified Security - Specialty
-status: draft
+status: in_test
 pass_score: 75
 max_breaks: 3
 certification:
