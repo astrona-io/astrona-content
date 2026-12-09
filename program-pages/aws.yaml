@@ -69,10 +69,10 @@ entries:
   href: /exams/aws/dea
   detail: Ingesting, transforming, storing and governing data on AWS.
 - name: AWS Certified Machine Learning Engineer - Associate
-  short_name: MLA-C01
+  short_name: MLA-C02
   group: Associate
   href: /exams/aws/mla
-  detail: Taking machine learning models from data to production on AWS.
+  detail: Taking ML and generative AI models from data to production on AWS. In beta.
 - name: AWS Certified Solutions Architect - Professional
   short_name: SAP-C03
   group: Professional
