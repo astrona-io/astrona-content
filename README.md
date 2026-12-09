@@ -8,7 +8,8 @@ top-level folder:
   `/landscape/apache`, …) and the certification paths (`/kubestronaut`,
   `/golden-kubestronaut`, `/neuronaut`);
 - **knowledge hub**: the sections, topics and articles under `/knowledge-hub`;
-- **exams**: each exam's public definition (`/exams/<name>`) — name, description,
+- **exams**: each exam's public definition (`/exams/<name>`, or `/exams/<provider>/<name>` for a
+  cloud provider such as `/exams/aws/saa`) — name, description,
   pass score and its domains with their weights. Never the questions: question
   banks stay private;
 - **courses**: the course catalogue, its sections and lessons (empty for now).
@@ -63,7 +64,7 @@ entries:                        # the cards, in order
   - name: AWS Certified Cloud Practitioner   # on a cloud_provider page
     short_name: CLF-C02         # the current exam code
     group: Foundational         # the level heading the card sits under
-    href: /exams/clf
+    href: /exams/aws/clf
     detail: The starting point, covering cloud concepts …
   - name: FluxCD               # on a landscape
     status: upcoming            # renders "Upcoming" instead of a link
@@ -156,7 +157,9 @@ A block whose first line is that comment is shown as plain text.
 ## Exams
 
 ```yaml
-# exams/kubestronaut/kcna.yaml — the file name is the exam's URL (/exams/kcna)
+# exams/kubestronaut/kcna.yaml — the file name is the exam's URL (/exams/kcna). Exams in a
+# group folder that is also a cloud_provider program page get the folder as prefix:
+# exams/aws/saa.yaml is /exams/aws/saa. File names stay unique across all groups.
 long_name: Kubernetes and Cloud Native Associate
 status: in_test            # draft | in_test | published | archived | deprecated | unpublished
 pass_score: 75

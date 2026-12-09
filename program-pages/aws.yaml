@@ -41,65 +41,65 @@ entries:
 - name: AWS Certified Cloud Practitioner
   short_name: CLF-C02
   group: Foundational
-  href: /exams/clf
+  href: /exams/aws/clf
   detail: The starting point, covering cloud concepts, security, core services and billing.
 - name: AWS Certified AI Practitioner
   short_name: AIF-C01
   group: Foundational
-  href: /exams/aif
+  href: /exams/aws/aif
   detail: AI, machine learning and generative AI on AWS for people who use them rather than build them.
 - name: AWS Certified Solutions Architect - Associate
   short_name: SAA-C03
   group: Associate
-  href: /exams/saa
+  href: /exams/aws/saa
   detail: Designing secure, resilient, fast and cost-aware workloads on AWS.
 - name: AWS Certified Developer - Associate
   short_name: DVA-C03
   group: Associate
-  href: /exams/dva
+  href: /exams/aws/dva
   detail: Building, securing, deploying and debugging applications that run on AWS.
 - name: AWS Certified CloudOps Engineer - Associate
   short_name: SOA-C03
   group: Associate
-  href: /exams/soa
+  href: /exams/aws/soa
   detail: Running workloads day to day, formerly the SysOps Administrator - Associate.
 - name: AWS Certified Data Engineer - Associate
   short_name: DEA-C01
   group: Associate
-  href: /exams/dea
+  href: /exams/aws/dea
   detail: Ingesting, transforming, storing and governing data on AWS.
 - name: AWS Certified Machine Learning Engineer - Associate
   short_name: MLA-C01
   group: Associate
-  href: /exams/mla
+  href: /exams/aws/mla
   detail: Taking machine learning models from data to production on AWS.
 - name: AWS Certified Solutions Architect - Professional
   short_name: SAP-C03
   group: Professional
-  href: /exams/sap
+  href: /exams/aws/sap
   detail: Architecture across many accounts, migrations, cost and automation at scale.
 - name: AWS Certified DevOps Engineer - Professional
   short_name: DOP-C02
   group: Professional
-  href: /exams/dop
+  href: /exams/aws/dop
   detail: Automated delivery, infrastructure as code, monitoring and incident response at scale.
 - name: AWS Certified Generative AI Developer - Professional
   short_name: AIP-C01
   group: Professional
-  href: /exams/aip
+  href: /exams/aws/aip
   detail: Building production applications on foundation models, retrieval and agents.
 - name: AWS Certified Security - Specialty
   short_name: SCS-C03
   group: Specialty
-  href: /exams/scs
+  href: /exams/aws/scs
   detail: Detection, incident response, identity, data protection and governance in depth.
 - name: AWS Certified Advanced Networking - Specialty
   short_name: ANS-C01
   group: Specialty
-  href: /exams/ans
+  href: /exams/aws/ans
   detail: AWS and hybrid networking at scale. Retiring on 31 December 2026.
 - name: AWS Certified AI Business Strategist
   short_name: AIB-C01
   group: Business
-  href: /exams/aib
+  href: /exams/aws/aib
   detail: AI strategy, value, governance and transformation for business leaders. In beta.
