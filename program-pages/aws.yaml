@@ -6,6 +6,8 @@ kind: cloud_provider
 title: Amazon Web Services
 status: published
 sort_order: 7
+logo_url: /aws/aws.svg
+logo_alt: Amazon Web Services
 seo_title: AWS Certifications
 seo_description: >-
   Prepare for AWS Certification exams on Astrona with multiple-choice practice exams and flash cards, from
@@ -42,59 +44,71 @@ entries:
   short_name: CLF-C02
   group: Foundational
   href: /exams/aws/clf
+  icon_url: /aws/certs/clf.png
   detail: The starting point, covering cloud concepts, security, core services and billing.
 - name: AWS Certified AI Practitioner
   short_name: AIF-C01
   group: Foundational
   href: /exams/aws/aif
+  icon_url: /aws/certs/aif.png
   detail: AI, machine learning and generative AI on AWS for people who use them rather than build them.
 - name: AWS Certified Solutions Architect - Associate
   short_name: SAA-C03
   group: Associate
   href: /exams/aws/saa
+  icon_url: /aws/certs/saa.png
   detail: Designing secure, resilient, fast and cost-aware workloads on AWS.
 - name: AWS Certified Developer - Associate
   short_name: DVA-C03
   group: Associate
   href: /exams/aws/dva
+  icon_url: /aws/certs/dva.png
   detail: Building, securing, deploying and debugging applications that run on AWS.
 - name: AWS Certified CloudOps Engineer - Associate
   short_name: SOA-C03
   group: Associate
   href: /exams/aws/soa
+  icon_url: /aws/certs/soa.png
   detail: Running workloads day to day, formerly the SysOps Administrator - Associate.
 - name: AWS Certified Data Engineer - Associate
   short_name: DEA-C01
   group: Associate
   href: /exams/aws/dea
+  icon_url: /aws/certs/dea.png
   detail: Ingesting, transforming, storing and governing data on AWS.
 - name: AWS Certified Machine Learning Engineer - Associate
   short_name: MLA-C02
   group: Associate
   href: /exams/aws/mla
+  icon_url: /aws/certs/mla.png
   detail: Taking ML and generative AI models from data to production on AWS. In beta.
 - name: AWS Certified Solutions Architect - Professional
   short_name: SAP-C03
   group: Professional
   href: /exams/aws/sap
+  icon_url: /aws/certs/sap.png
   detail: Architecture across many accounts, migrations, cost and automation at scale.
 - name: AWS Certified DevOps Engineer - Professional
   short_name: DOP-C02
   group: Professional
   href: /exams/aws/dop
+  icon_url: /aws/certs/dop.png
   detail: Automated delivery, infrastructure as code, monitoring and incident response at scale.
 - name: AWS Certified Generative AI Developer - Professional
   short_name: AIP-C01
   group: Professional
   href: /exams/aws/aip
+  icon_url: /aws/certs/aip.png
   detail: Building production applications on foundation models, retrieval and agents.
 - name: AWS Certified Security - Specialty
   short_name: SCS-C03
   group: Specialty
   href: /exams/aws/scs
+  icon_url: /aws/certs/scs.png
   detail: Detection, incident response, identity, data protection and governance in depth.
 - name: AWS Certified AI Business Strategist
   short_name: AIB-C01
   group: Business
   href: /exams/aws/aib
+  icon_url: /aws/certs/aib.png
   detail: AI strategy, value, governance and transformation for business leaders. In beta.
