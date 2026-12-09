@@ -27,6 +27,7 @@ entries:
 - name: Linux Fundamentals
   group: Core Concepts
   href: /courses/linux-fundamentals
+  icon_url: /community-essentials/linux.svg
   detail: >-
     The shell, files and permissions, processes, packages and services: the ground every container
     and node runs on.
@@ -39,28 +40,33 @@ entries:
 - name: YAML & Config Fundamentals
   group: Core Concepts
   href: /courses/yaml-config-fundamentals
+  icon_url: /community-essentials/yaml.svg
   detail: >-
     Read and write the YAML that every manifest, pipeline and config file is made of, without the
     indentation surprises.
 - name: Git Fundamentals
   group: Essential Tools
   href: /courses/git-fundamentals
+  icon_url: /community-essentials/git.svg
   detail: >-
     Commits, branches, merges and pull requests: how Cloud Native teams change code and config
     together.
 - name: Docker Fundamentals
   group: Essential Tools
   href: /courses/docker-fundamentals
+  icon_url: /community-essentials/docker.svg
   detail: >-
     Build, run and ship container images, and see what a container really is underneath.
 - name: Podman Fundamentals
   group: Essential Tools
   href: /courses/podman-fundamentals
+  icon_url: /community-essentials/podman.svg
   detail: >-
     Daemonless, rootless containers and pods, with the same images and a Kubernetes-shaped model.
 - name: Kubernetes Fundamentals
   group: Kubernetes & CNCF
   href: /courses/kubernetes-fundamentals
+  icon_url: /community-essentials/kubernetes.svg
   detail: >-
     The bridge from the foundations to Kubernetes and the CNCF: pods, deployments, services and how
     the cluster keeps them running.
