@@ -23,15 +23,17 @@ badge, else the course's code.
 A track course may say where it sits in the catalog:
 
 ```yaml
-group: Core Concepts               # the catalog group it is listed under (up to 80 characters)
+group: Core Concepts               # a catalog group label, kept in details (up to 80 characters)
 badge: Community essential         # a short tag on its card and course page (up to 40 characters)
 prerequisites:                     # courses to take first: other files under courses/
   - linux-fundamentals
 sort_order: 20                     # order in its group; groups follow their lowest sort_order
 ```
 
-All four are optional and go to the course's details. The site lists grouped
-courses as a path above the full course list, shows the badge as a tag, and
+All four are optional and go to the course's details. The site no longer lists
+courses by group: the start-here path for beginners is the Community Essentials
+program page (`program-pages/community-essentials.yaml`), whose entries link the
+courses under their group headings. The site shows the badge as a tag, and
 lists the prerequisites on the course page ("Start after"). The badge says what
 kind of project it is: `CNCF Graduated`, `CNCF Incubating`, `CNCF Sandbox`, or
 `Community essential` (a widely used basic every beginner needs).

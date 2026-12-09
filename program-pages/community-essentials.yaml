@@ -2,10 +2,10 @@
 # Synced to the content service by astrona-svc-content-sync on merge to main.
 # Field reference: schema/program-page.schema.json
 #
-# Tools the Cloud Native community uses every day that do not belong to a
-# foundation or a single vendor's program. Add an entry under `entries:`; an
-# icon goes in astrona-web's public/community-essentials/ and is referenced as
-# /community-essentials/<file>.png (optional: a card without an icon is fine).
+# The foundations before a first Cloud Native certification: Linux,
+# networking, YAML, Git, containers and Kubernetes, in the order to take them.
+# Each entry links a course (courses/<slug>.yaml) and is listed under its
+# `group` heading. Groups appear in the order they first appear.
 
 kind: landscape
 title: Community Essentials on Astrona
@@ -13,37 +13,54 @@ status: published
 sort_order: 6
 seo_title: Community Essentials
 seo_description: >-
-  The everyday tools the Cloud Native community relies on that sit outside any foundation: terminal
-  helpers, log tailers and data wranglers worth knowing.
+  New to Cloud Native? Start here: free courses on Linux, networking, YAML, Git, Docker, Podman and
+  Kubernetes, in the order to take them, before your first certification.
 intro: >-
-  Not every tool you reach for every day lives in the CNCF, OpenSSF or Apache landscapes. Many of the
-  ones Astronauts use most are community projects with no foundation behind them. This page gathers
-  them in one place.
+  New to Cloud Native? Every certification on Astrona assumes you are at home in a Linux shell, can
+  read a network path, write YAML, use Git and run containers. These courses cover that ground first,
+  then bridge into Kubernetes.
 lead: >-
-  Community-built tools that most Cloud Native engineers end up using, whatever foundation their
-  platform comes from.
-entries_heading: Community Tools You Can Learn
+  The foundations most Cloud Native engineers learn before their first certification. Take them in
+  this order.
+entries_heading: Start Here, in This Order
 entries:
-- name: k9s
-  status: upcoming
+- name: Linux Fundamentals
+  group: Core Concepts
+  href: /courses/linux-fundamentals
   detail: >-
-    Terminal UI for Kubernetes clusters: browse, filter and act on resources without typing a kubectl
-    command for each step.
-- name: kubectx and kubens
-  status: upcoming
+    The shell, files and permissions, processes, packages and services: the ground every container
+    and node runs on.
+- name: Networking Fundamentals
+  group: Core Concepts
+  href: /courses/networking-fundamentals
   detail: >-
-    Switch between Kubernetes contexts and namespaces with one short command instead of editing
-    kubeconfig flags.
-- name: stern
-  status: upcoming
+    Addresses, ports, DNS, routing and TLS: what happens between a request and the service that
+    answers it.
+- name: YAML & Config Fundamentals
+  group: Core Concepts
+  href: /courses/yaml-config-fundamentals
   detail: >-
-    Tail the logs of many pods and containers at once, matched by name or label, with each source
-    coloured.
-- name: jq
-  status: upcoming
+    Read and write the YAML that every manifest, pipeline and config file is made of, without the
+    indentation surprises.
+- name: Git Fundamentals
+  group: Essential Tools
+  href: /courses/git-fundamentals
   detail: >-
-    Command-line JSON processor: filter, reshape and extract fields from API and kubectl output.
-- name: yq
-  status: upcoming
+    Commits, branches, merges and pull requests: how Cloud Native teams change code and config
+    together.
+- name: Docker Fundamentals
+  group: Essential Tools
+  href: /courses/docker-fundamentals
   detail: >-
-    The same idea as jq for YAML: read and edit manifests and config files from the shell.
+    Build, run and ship container images, and see what a container really is underneath.
+- name: Podman Fundamentals
+  group: Essential Tools
+  href: /courses/podman-fundamentals
+  detail: >-
+    Daemonless, rootless containers and pods, with the same images and a Kubernetes-shaped model.
+- name: Kubernetes Fundamentals
+  group: Kubernetes & CNCF
+  href: /courses/kubernetes-fundamentals
+  detail: >-
+    The bridge from the foundations to Kubernetes and the CNCF: pods, deployments, services and how
+    the cluster keeps them running.
