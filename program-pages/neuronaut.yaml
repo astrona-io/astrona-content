@@ -40,16 +40,16 @@ entries:
 - name: Model Context Protocol Associate
   short_name: MCPA
   href: /exams/mcpa
-  icon_url: /certs/mcpa.svg
+  icon_url: /certs/mcpa.png
 - name: Secure AI Associate
   short_name: SAIA
   href: /exams/saia
-  icon_url: /certs/saia.svg
+  icon_url: /certs/saia.png
 - name: OpenSearch Certified Associate
   short_name: OSCA
   href: /exams/osca
-  icon_url: /certs/osca.svg
+  icon_url: /certs/osca.png
 - name: PyTorch Certified Associate
   short_name: PTCA
   href: /exams/ptca
-  icon_url: /certs/ptca.svg
+  icon_url: /certs/ptca.png
