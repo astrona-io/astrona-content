@@ -1,0 +1,53 @@
+# AWS Certified Solutions Architect – Associate — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-solutions-architect-associate/
+#          https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html
+long_name: AWS Certified Solutions Architect - Associate
+status: draft
+pass_score: 72
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: associate
+  code: SAA-C03
+  versions:
+  - {code: SAA-C03, status: current}
+  renewed_by: [sap]
+  passing_score: 720
+  score_scale: 1000
+  badge_names: ["AWS Certified Solutions Architect - Associate"]
+  questions: 65
+  duration_minutes: 130
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 150
+  url: https://aws.amazon.com/certification/certified-solutions-architect-associate/
+description: |-
+  The AWS Certified Solutions Architect – Associate (SAA-C03) is the best-known AWS certification and the one many Astronauts take first after the Cloud Practitioner. It tests whether you can design a workload on AWS that is secure, keeps running when parts fail, performs well and does not cost more than it should, using the AWS Well-Architected Framework as the yardstick.
+
+  Almost every question is a short scenario with requirements and constraints, and several answers would work. The skill being tested is picking the one that fits best: the most resilient, the cheapest, the least operational effort. That takes knowing the services well enough to see their trade-offs at a glance.
+
+  On Astrona you prepare with multiple-choice exams that follow the four official domains and with flash cards for services, limits and design patterns. There are no hands-on labs for AWS. Passing the Solutions Architect – Professional later renews this certification.
+domains:
+- name: Design Secure Architectures
+  weight: 30
+  description: |-
+    Secure access to AWS resources across accounts and users
+    Protecting workloads and applications at the network and application layers
+    Choosing data security controls such as encryption and key management
+- name: Design Resilient Architectures
+  weight: 26
+  description: |-
+    Loosely coupled, scalable designs
+    High availability and fault tolerance, including disaster recovery
+- name: Design High-Performing Architectures
+  weight: 24
+  description: |-
+    Picking storage, compute, database and networking that scale with the load
+    Data ingestion and transformation choices
+- name: Design Cost-Optimized Architectures
+  weight: 20
+  description: |-
+    Cost-aware choices for storage, compute, databases and networking
+    Matching purchase options and service tiers to the workload

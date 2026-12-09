@@ -1,0 +1,65 @@
+# AWS Certified DevOps Engineer – Professional — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-devops-engineer-professional/
+#          https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html
+long_name: AWS Certified DevOps Engineer - Professional
+status: draft
+pass_score: 75
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: professional
+  code: DOP-C02
+  versions:
+  - {code: DOP-C02, status: current}
+  passing_score: 750
+  score_scale: 1000
+  badge_names: ["AWS Certified DevOps Engineer - Professional"]
+  questions: 75
+  duration_minutes: 180
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 300
+  url: https://aws.amazon.com/certification/certified-devops-engineer-professional/
+description: |-
+  The AWS Certified DevOps Engineer – Professional (DOP-C02) is for Astronauts who run delivery and operations on AWS at scale. It covers automating the software lifecycle, managing configuration and infrastructure as code across many accounts, building systems that heal themselves, monitoring and logging, responding to incidents, and baking security and compliance into the pipeline.
+
+  The scenarios are long and operational: a deployment strategy that must not drop traffic, an event that has to trigger an automatic fix, an organisation-wide rule that must hold in every account. The best answer is almost always the most automated one that still meets every requirement.
+
+  On Astrona you prepare with multiple-choice exams that follow the six official domains and with flash cards for services and deployment patterns. There are no hands-on labs for AWS. Passing this exam also renews your Developer – Associate, CloudOps Engineer – Associate and Cloud Practitioner.
+domains:
+- name: SDLC Automation
+  weight: 22
+  description: |-
+    CI/CD pipelines from commit to production
+    Automated testing in the pipeline
+    Building, storing and deploying artifacts with safe release strategies
+- name: Configuration Management and IaC
+  weight: 17
+  description: |-
+    Infrastructure as code and reusable components
+    Deploying across many accounts and Regions
+    Automating configuration and fleet management
+- name: Resilient Cloud Solutions
+  weight: 15
+  description: |-
+    High availability and scaling
+    Fault tolerance and recovery objectives
+- name: Monitoring and Logging
+  weight: 15
+  description: |-
+    Collecting, aggregating and storing logs and metrics
+    Analysing them and automating on what they show
+- name: Incident and Event Response
+  weight: 14
+  description: |-
+    Event-driven automation
+    Responding to and fixing failures
+    Troubleshooting deployments and configuration
+- name: Security and Compliance
+  weight: 17
+  description: |-
+    Identity and access at scale
+    Automated security controls and data protection
+    Security monitoring and auditing

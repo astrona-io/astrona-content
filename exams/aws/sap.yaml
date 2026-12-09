@@ -1,0 +1,63 @@
+# AWS Certified Solutions Architect – Professional — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-solutions-architect-professional/
+#          https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/solutions-architect-professional-03.html
+#          https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-professional-03/sap-03-comparison.html
+long_name: AWS Certified Solutions Architect - Professional
+status: draft
+pass_score: 75
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: professional
+  code: SAP-C03
+  versions:
+  - {code: SAP-C02, until: 2026-11-16, status: retired}
+  - {code: SAP-C03, since: 2026-11-17, status: current}
+  passing_score: 750
+  score_scale: 1000
+  badge_names: ["AWS Certified Solutions Architect - Professional"]
+  questions: 75
+  duration_minutes: 180
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 300
+  url: https://aws.amazon.com/certification/certified-solutions-architect-professional/
+description: |-
+  The AWS Certified Solutions Architect – Professional (SAP-C03) is the senior architecture exam on AWS. It is for Astronauts who design across many accounts, teams and applications: cloud-native and serverless systems with AI built in, security and governance at organisation scale, cost control, migrations and disaster recovery, and the automation that keeps it all running.
+
+  The questions are long, dense scenarios with several plausible designs, and three hours go quickly. The answer that wins is the one that meets every stated requirement at once, so reading carefully and spotting the one constraint that rules out the others is a skill in itself.
+
+  On Astrona you prepare with multiple-choice exams that follow the five official domains and with flash cards for services, patterns and trade-offs. There are no hands-on labs for AWS. Passing this exam also renews your Solutions Architect – Associate and Cloud Practitioner.
+domains:
+- name: Architecture Design and Implementation Built for the Cloud
+  weight: 25
+  description: |-
+    Cloud-native, serverless and event-driven designs
+    Bringing AI and ML services into an architecture
+    Hybrid, network and data architectures
+- name: Security, Compliance, and Governance
+  weight: 25
+  description: |-
+    Identity, encryption and key management at scale
+    Multi-account governance and guardrails
+    Compliance and responsible AI controls
+- name: Cost-Optimized Architecture Design
+  weight: 15
+  description: |-
+    Pricing models and purchase options
+    Cutting data transfer, storage and database cost
+    Cost visibility and accountability
+- name: Resilience, Migration, and Business Continuity
+  weight: 15
+  description: |-
+    Migration and modernisation strategies
+    Disaster recovery design and testing
+    Protecting data against loss and ransomware
+- name: Operational Excellence and Automation
+  weight: 20
+  description: |-
+    Infrastructure as code across accounts and Regions
+    CI/CD and DevSecOps pipelines
+    Observability and automated remediation

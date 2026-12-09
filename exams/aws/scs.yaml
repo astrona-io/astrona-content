@@ -1,0 +1,66 @@
+# AWS Certified Security – Specialty — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-security-specialty/
+#          https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03.html
+#          https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-appendix-b.html
+long_name: AWS Certified Security - Specialty
+status: draft
+pass_score: 75
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: specialty
+  code: SCS-C03
+  versions:
+  - {code: SCS-C02, until: 2025-12-01, status: retired}
+  - {code: SCS-C03, since: 2025-12-02, status: current}
+  passing_score: 750
+  score_scale: 1000
+  badge_names: ["AWS Certified Security - Specialty"]
+  questions: 65
+  duration_minutes: 170
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 300
+  url: https://aws.amazon.com/certification/certified-security-specialty/
+description: |-
+  The AWS Certified Security – Specialty (SCS-C03) is the deep security exam on AWS. It is for Astronauts who secure cloud workloads for a living: detecting threats, responding to incidents, protecting networks, compute and edge services, getting identity and access right, encrypting and guarding data, and governing many accounts from one place. The C03 version also asks about protecting generative AI applications.
+
+  The questions are detailed and often hinge on how a specific service or policy evaluates a request. You need to know not only which control to use, but exactly where it applies and what it does not cover.
+
+  On Astrona you prepare with multiple-choice exams that follow the six official domains and with flash cards for services, policy logic and incident steps. The real exam also uses ordering and matching questions; Astrona's practice is multiple choice. There are no hands-on labs for AWS.
+domains:
+- name: Detection
+  weight: 16
+  description: |-
+    Monitoring and alerting across an account or organisation
+    Designing logging
+    Fixing gaps in monitoring and logging
+- name: Incident Response
+  weight: 14
+  description: |-
+    Planning and testing incident response
+    Responding to and containing security events
+- name: Infrastructure Security
+  weight: 18
+  description: |-
+    Controls for edge services
+    Securing compute workloads, including generative AI applications
+    Network security controls
+- name: Identity and Access Management
+  weight: 20
+  description: |-
+    Authentication for people and workloads
+    Authorization and policy evaluation
+- name: Data Protection
+  weight: 18
+  description: |-
+    Data in transit and at rest
+    Secrets, credentials and key material
+- name: Security Foundations and Governance
+  weight: 14
+  description: |-
+    Setting up and managing many accounts centrally
+    Secure, consistent deployments
+    Evaluating compliance of resources

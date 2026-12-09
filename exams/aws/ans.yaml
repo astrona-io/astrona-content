@@ -1,0 +1,56 @@
+# AWS Certified Advanced Networking – Specialty — public exam definition.
+# Retiring: the last day to take the exam is 2026-12-31. After that, set status: archived.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-advanced-networking-specialty/
+#          https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/advanced-networking-specialty-01.html
+long_name: AWS Certified Advanced Networking - Specialty
+status: deprecated
+pass_score: 75
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: specialty
+  code: ANS-C01
+  versions:
+  - {code: ANS-C01, status: current}
+  retires_on: 2026-12-31
+  passing_score: 750
+  score_scale: 1000
+  badge_names: ["AWS Certified Advanced Networking - Specialty"]
+  questions: 65
+  duration_minutes: 170
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 300
+  url: https://aws.amazon.com/certification/certified-advanced-networking-specialty/
+description: |-
+  The AWS Certified Advanced Networking – Specialty (ANS-C01) is the networking exam on AWS, and it is being retired: AWS takes the last exams on 31 December 2026. Certifications earned before then stay valid for their full three years, but no new ones are issued afterwards.
+
+  It is for Astronauts with real networking experience who design and run AWS and hybrid networks at scale: VPC design, connectivity to on-premises, DNS, load balancing, automation, and securing and monitoring traffic. The questions are detailed scenarios where routing, limits and service behaviour decide the answer.
+
+  On Astrona you prepare with multiple-choice exams that follow the four official domains and with flash cards for services and network patterns, for as long as the exam is offered. There are no hands-on labs for AWS.
+domains:
+- name: Network Design
+  weight: 30
+  description: |-
+    Edge, DNS and load balancing design
+    Hybrid connectivity and routing between networks
+    Designing for scale, availability and logging
+- name: Network Implementation
+  weight: 26
+  description: |-
+    Building hybrid and multi-VPC connectivity
+    DNS and routing implementation
+    Automating network configuration
+- name: Network Management and Operation
+  weight: 20
+  description: |-
+    Maintaining routing and connectivity
+    Monitoring, analysing and optimising networks
+- name: Network Security, Compliance, and Governance
+  weight: 24
+  description: |-
+    Security features for network traffic
+    Monitoring and alerting for network security
+    Protecting data in transit

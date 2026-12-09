@@ -1,0 +1,57 @@
+# AWS Certified Machine Learning – Specialty — public exam definition (retired).
+# Kept so Astronauts who hold it keep credit for it; no new practice, exams or flash cards.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-machine-learning-specialty/
+#          (last day to take the exam March 31, 2026; holders stay active 3 years from the date earned;
+#          points to Machine Learning Engineer – Associate)
+#          https://docs.aws.amazon.com/aws-certification/latest/machine-learning-specialty-01/machine-learning-specialty-01.html
+long_name: AWS Certified Machine Learning - Specialty
+status: archived
+pass_score: 75
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: specialty
+  code: MLS-C01
+  versions:
+  - {code: MLS-C01, until: 2026-03-31, status: retired}
+  retires_on: 2026-03-31
+  successor: mla
+  passing_score: 750
+  score_scale: 1000
+  badge_names: ["AWS Certified Machine Learning - Specialty"]
+  questions: 65
+  duration_minutes: 180
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 300
+  url: https://aws.amazon.com/certification/certified-machine-learning-specialty/
+description: |-
+  The AWS Certified Machine Learning – Specialty (MLS-C01) was retired by AWS; the last exams were taken on 31 March 2026. Astronauts who earned it keep it active for three years from the day they passed, and it still counts on Astrona for that time.
+
+  AWS points machine learning practitioners to the AWS Certified Machine Learning Engineer – Associate instead, which focuses on running ML workloads in production.
+domains:
+- name: Data Engineering
+  weight: 20
+  description: |-
+    Data repositories and ingestion for machine learning
+    Transforming data for training
+- name: Exploratory Data Analysis
+  weight: 24
+  description: |-
+    Cleaning and preparing data
+    Feature engineering
+    Analysing and visualising data
+- name: Modeling
+  weight: 36
+  description: |-
+    Framing business problems as ML problems
+    Choosing, training and tuning models
+    Evaluating models
+- name: Machine Learning Implementation and Operations
+  weight: 20
+  description: |-
+    Building ML solutions for performance, availability and cost
+    Deploying and operating models on AWS
+    Security for ML workloads
