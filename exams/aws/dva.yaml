@@ -1,0 +1,58 @@
+# AWS Certified Developer – Associate — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-developer-associate/
+#          https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/developer-associate-03.html
+#          https://docs.aws.amazon.com/aws-certification/latest/developer-associate-03/dva-03-comparison.html
+long_name: AWS Certified Developer - Associate
+status: draft
+pass_score: 72
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: associate
+  code: DVA-C03
+  versions:
+  - {code: DVA-C02, until: 2026-11-30, status: retired}
+  - {code: DVA-C03, since: 2026-12-01, status: current}
+  renewed_by: [dop]
+  passing_score: 720
+  score_scale: 1000
+  badge_names: ["AWS Certified Developer - Associate"]
+  questions: 65
+  duration_minutes: 130
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 150
+  url: https://aws.amazon.com/certification/certified-developer-associate/
+description: |-
+  The AWS Certified Developer – Associate (DVA-C03) is for Astronauts who write the code that runs on AWS. It covers building applications with AWS SDKs and APIs, serverless services, data stores such as DynamoDB, securing code and data, testing and deploying through CI/CD, and finding and fixing problems once the application is live. The C03 version also brings in AI-assisted development and calling managed AI services from your code.
+
+  The questions are practical: an error message, a slow function, a permission that does not work, a deployment that has to roll back. You need to know how the services behave in detail, not only what they are for.
+
+  On Astrona you prepare with multiple-choice exams that follow the official domains and with flash cards for APIs, limits and service behaviour. There are no hands-on labs for AWS. Passing the DevOps Engineer – Professional later renews this certification.
+domains:
+- name: Development with AWS Services
+  weight: 30
+  description: |-
+    Writing application code against AWS services, including AI-assisted tools
+    Serverless functions, event-driven designs and messaging
+    Working with data stores such as DynamoDB from code
+- name: Security
+  weight: 26
+  description: |-
+    Authentication and authorization for applications and services
+    Encryption and protecting sensitive data in code
+    Using AI services safely inside an application
+- name: Testing and Deployment
+  weight: 22
+  description: |-
+    Packaging artifacts and container images
+    Testing applications, including with AI tools
+    Deploying through CI/CD pipelines and infrastructure as code
+- name: Troubleshooting and Optimization
+  weight: 22
+  description: |-
+    Finding the root cause of application errors
+    Logs, metrics and traces for observability
+    Tuning performance and resource use

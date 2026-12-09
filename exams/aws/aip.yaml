@@ -1,0 +1,61 @@
+# AWS Certified Generative AI Developer – Professional — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-generative-ai-developer-professional/
+#          https://docs.aws.amazon.com/aws-certification/latest/ai-professional-01/ai-professional-01.html
+#          https://aws.amazon.com/certification/recertification/ (renewal adds 3 years; the
+#          certification page itself states no validity)
+long_name: AWS Certified Generative AI Developer - Professional
+status: draft
+pass_score: 75
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: professional
+  code: AIP-C01
+  versions:
+  - {code: AIP-C01, status: current}
+  passing_score: 750
+  score_scale: 1000
+  badge_names: ["AWS Certified Generative AI Developer - Professional"]
+  questions: 75
+  duration_minutes: 180
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 300
+  url: https://aws.amazon.com/certification/certified-generative-ai-developer-professional/
+description: |-
+  The AWS Certified Generative AI Developer – Professional (AIP-C01) is for Astronauts who put foundation models into production on AWS. It covers integrating models into applications, retrieval-augmented generation and vector stores, prompt management, agents, safety and governance, running generative AI efficiently, and testing and troubleshooting what the models return.
+
+  This is a professional exam about building, not about training models. The scenarios ask how to make an application accurate, safe, fast and affordable at the same time, and several designs will look good until a cost, latency or compliance requirement rules them out.
+
+  On Astrona you prepare with multiple-choice exams that follow the five official domains and with flash cards for services, patterns and evaluation methods. There are no hands-on labs for AWS. Passing this exam also renews your AI Practitioner, Machine Learning Engineer – Associate, Data Engineer – Associate and Cloud Practitioner.
+domains:
+- name: Foundation Model Integration, Data Management, and Compliance
+  weight: 31
+  description: |-
+    Choosing and integrating foundation models
+    Vector stores, retrieval and the data behind them
+    Prompt design and management, and data compliance
+- name: Implementation and Integration
+  weight: 26
+  description: |-
+    Agentic workflows and tool use
+    Connecting generative AI to applications and business systems
+    Deploying generative AI applications
+- name: AI Safety, Security, and Governance
+  weight: 20
+  description: |-
+    Guardrails and safe model output
+    Securing data and access
+    Governance and responsible AI practice
+- name: Operational Efficiency and Optimization for GenAI Applications
+  weight: 12
+  description: |-
+    Cost and performance trade-offs
+    Monitoring generative AI applications in operation
+- name: Testing, Validation, and Troubleshooting
+  weight: 11
+  description: |-
+    Evaluating model and application quality
+    Finding and fixing problems in generative AI systems

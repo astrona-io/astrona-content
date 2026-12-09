@@ -5,13 +5,16 @@ Program pages: schema, file-name slugs, and child keys the sync matches on.
 Knowledge hub: the folder layout, front matter, unique slugs, section codes
 and colours, entry order and certifications, and related groups that only name
 articles which exist. Exams: the layout, unique domains,
-weights adding up to 100, and the shape of a `lab_exam` block. Courses: the
+weights adding up to 100, the `certification` block (unique version codes,
+`code` among its versions, `renewed_by` and `successor` naming exam files,
+`retires_on` on a deprecated exam, `successor` only on a retired one) and the shape of a `lab_exam` block. Courses: the
 track pointer, partner material, locks, and the catalog placement (group,
 badge, prerequisites that name course files, sort_order).
 
     python3 scripts/validate.py          # needs PyYAML and jsonschema
 """
 
+import datetime
 import json
 import pathlib
 import sys
@@ -146,6 +149,22 @@ EXAM_STATUSES = {"draft", "in_test", "published", "archived", "deprecated", "unp
 EXAMS = ROOT / "exams"
 exam_files = sorted(p for p in EXAMS.rglob("*") if p.is_file()) if EXAMS.is_dir() else []
 exam_names: dict[str, str] = {}
+# (file, exam slug, renewed_by) per exam; checked once every exam is read.
+renewals: list[tuple[str, str, list]] = []
+# (file, exam slug, successor) per exam; checked once every exam is read.
+successors: list[tuple[str, str, str]] = []
+
+
+def iso_dates(value):
+    """YAML reads 2026-12-31 as a date; the schema checks the ISO text."""
+    if isinstance(value, dict):
+        return {k: iso_dates(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [iso_dates(v) for v in value]
+    if isinstance(value, datetime.date):
+        return value.isoformat()
+    return value
+
 for path in exam_files:
     rel = path.relative_to(ROOT).as_posix()
     parts = path.relative_to(EXAMS).parts
@@ -176,7 +195,7 @@ for path in exam_files:
         errors.append(f"{rel}: domain weights add up to {sum(int(d.get('weight', 0)) for d in domains)}, not 100")
     # certification: the real certification's facts (schema/exam-certification.schema.json).
     if "certification" in exam:
-        certification = exam["certification"]
+        certification = iso_dates(exam["certification"])
         for err in certification_schema.iter_errors(certification):
             where = "/".join(str(p) for p in err.absolute_path)
             errors.append(f"{rel}: certification{'/' + where if where else ''}: {err.message}")
@@ -185,6 +204,21 @@ for path in exam_files:
                 errors.append(f"{rel}: certification: questions_max needs questions (the low end)")
             elif certification["questions_max"] <= certification["questions"]:
                 errors.append(f"{rel}: certification: questions_max must be above questions")
+        if isinstance(certification, dict):
+            versions = [v.get("code") for v in certification.get("versions") or [] if isinstance(v, dict)]
+            for dupe in sorted({c for c in versions if c and versions.count(c) > 1}):
+                errors.append(f"{rel}: certification: version {dupe!r} is listed twice")
+            if versions and certification.get("code") and certification["code"] not in versions:
+                errors.append(f"{rel}: certification: code {certification['code']!r} is not one of its versions")
+            if isinstance(certification.get("renewed_by"), list):
+                renewals.append((rel, name, certification["renewed_by"]))
+            if isinstance(certification.get("successor"), str):
+                successors.append((rel, name, certification["successor"]))
+                if exam.get("status") not in ("archived", "deprecated"):
+                    errors.append(f"{rel}: certification: successor is only for an archived or deprecated exam")
+    retires_on = (exam.get("certification") or {}).get("retires_on") if isinstance(exam.get("certification"), dict) else None
+    if exam.get("status") == "deprecated" and not retires_on:
+        errors.append(f"{rel}: a deprecated exam needs certification.retires_on (its last exam day)")
     # lab_exam: the exam offers a hands-on exam (schema/lab-exam.schema.json).
     if "lab_exam" in exam:
         lab_exam = exam["lab_exam"]
@@ -197,6 +231,21 @@ for path in exam_files:
                 errors.append(f"{rel}: lab_exam: tasks.min is above tasks.max")
         if not domains:
             errors.append(f"{rel}: lab_exam needs the exam's domains to draw labs by weight")
+
+# renewed_by names other exam files (exams/<group>/<slug>.yaml) by slug.
+for rel, slug, renewed_by in renewals:
+    for other in renewed_by:
+        if other == slug:
+            errors.append(f"{rel}: certification: renewed_by names the exam itself")
+        elif other not in exam_names:
+            errors.append(f"{rel}: certification: renewed_by {other!r} is not an exam file under exams/")
+
+# successor names another exam file by slug.
+for rel, slug, successor in successors:
+    if successor == slug:
+        errors.append(f"{rel}: certification: successor names the exam itself")
+    elif successor not in exam_names:
+        errors.append(f"{rel}: certification: successor {successor!r} is not an exam file under exams/")
 
 # An article's certifications name exam files (exams/<group>/<slug>.yaml) by slug.
 for rel, certifications in article_certifications:

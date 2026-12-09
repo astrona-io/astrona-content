@@ -1,0 +1,59 @@
+# AWS Certified AI Business Strategist — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-ai-business-strategist/
+#          https://docs.aws.amazon.com/aws-certification/latest/ai-business-strategist-01/ai-business-strategist-01.html
+# In beta: the certification page gives 170 minutes and 85 questions and a beta price of 50 USD
+# (standard price 100 USD). The exam guide already says 130 minutes, which is likely the
+# post-beta length; recheck both when the beta ends. Neither page states a validity period;
+# validity_years: 3 is from https://aws.amazon.com/certification/recertification/ (renewal adds 3 years).
+long_name: AWS Certified AI Business Strategist
+status: draft
+pass_score: 72
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: business
+  code: AIB-C01
+  versions:
+  - {code: AIB-C01, status: beta}
+  passing_score: 700
+  score_scale: 1000
+  badge_names: ["AWS Certified AI Business Strategist"]
+  questions: 85
+  duration_minutes: 170
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 100
+  url: https://aws.amazon.com/certification/certified-ai-business-strategist/
+description: |-
+  The AWS Certified AI Business Strategist (AIB-C01) is the first of AWS's business certifications, and it is in beta. It is for Astronauts who decide on and lead AI work rather than build it: product and programme managers, consultants, analysts and business leaders who sit next to technical teams.
+
+  The exam is about judgement: which kind of AI solution fits a business problem, how to build the case and measure its value, how to govern AI responsibly and manage its risks, and how to take an organisation from a pilot to AI at scale. No coding or hands-on AWS experience is expected, but you need to know what AWS offers at a business level.
+
+  On Astrona you prepare with multiple-choice exams that follow the four official domains and with flash cards for the concepts and frameworks. There are no hands-on labs for AWS.
+domains:
+- name: AI Fundamentals and Literacy
+  weight: 24
+  description: |-
+    AI, machine learning and generative AI concepts in business terms
+    Matching solution types to business needs
+    Prompting and adapting models to reach an outcome
+- name: AI Strategy and Business Value Creation
+  weight: 28
+  description: |-
+    Building and prioritising an AI strategy
+    Measuring value with KPIs and ROI
+    Using AI for competitive advantage
+- name: AI Governance and Responsible AI Leadership
+  weight: 24
+  description: |-
+    Responsible AI trade-offs in business decisions
+    Governance structures and regulatory compliance
+    Identifying and mitigating enterprise AI risk
+- name: Business Readiness, Leadership, and AI Transformation
+  weight: 24
+  description: |-
+    Assessing organisational readiness and data foundations
+    Leading change and building AI skills
+    Scaling from pilots to the whole organisation

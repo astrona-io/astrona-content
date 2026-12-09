@@ -1,0 +1,56 @@
+# AWS Certified Data Engineer – Associate — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-data-engineer-associate/
+#          https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html
+long_name: AWS Certified Data Engineer - Associate
+status: draft
+pass_score: 72
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: associate
+  code: DEA-C01
+  versions:
+  - {code: DEA-C01, status: current}
+  renewed_by: [aip]
+  passing_score: 720
+  score_scale: 1000
+  badge_names: ["AWS Certified Data Engineer - Associate"]
+  questions: 65
+  duration_minutes: 130
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 150
+  url: https://aws.amazon.com/certification/certified-data-engineer-associate/
+description: |-
+  The AWS Certified Data Engineer – Associate (DEA-C01) is for Astronauts who move and shape data on AWS. It covers getting data in from batch and streaming sources, transforming it, picking and modelling the right data store, keeping pipelines healthy and the data trustworthy, and securing and governing all of it.
+
+  The questions are about trade-offs between services that overlap a lot: which store, which processing engine, which way to orchestrate, which option costs least at a given volume. Knowing where each service shines, and where it does not, is most of the work.
+
+  On Astrona you prepare with multiple-choice exams that follow the four official domains and with flash cards for services, formats and pipeline patterns. There are no hands-on labs for AWS. Passing the Generative AI Developer – Professional later renews this certification.
+domains:
+- name: Data Ingestion and Transformation
+  weight: 34
+  description: |-
+    Batch and streaming ingestion
+    Transforming and processing data
+    Orchestrating pipelines and applying programming concepts
+- name: Data Store Management
+  weight: 26
+  description: |-
+    Choosing a data store and designing data models
+    Cataloguing schemas
+    Managing the data lifecycle
+- name: Data Operations and Support
+  weight: 22
+  description: |-
+    Automating and maintaining pipelines
+    Analysing data and checking its quality
+    Monitoring pipelines in operation
+- name: Data Security and Governance
+  weight: 18
+  description: |-
+    Authentication and authorization for data
+    Encryption and masking
+    Logging, privacy and governance

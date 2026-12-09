@@ -1,0 +1,56 @@
+# AWS Certified Cloud Practitioner — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-cloud-practitioner/
+#          https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html
+long_name: AWS Certified Cloud Practitioner
+status: draft
+pass_score: 72
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: foundational
+  code: CLF-C02
+  versions:
+  - {code: CLF-C02, status: current}
+  renewed_by: [saa, dva, soa, dea, mla, sap, dop, aip]
+  passing_score: 700
+  score_scale: 1000
+  badge_names: ["AWS Certified Cloud Practitioner"]
+  questions: 65
+  duration_minutes: 90
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 100
+  url: https://aws.amazon.com/certification/certified-cloud-practitioner/
+description: |-
+  The AWS Certified Cloud Practitioner (CLF-C02) is where most Astronauts start with Amazon Web Services. It checks that you can explain what the AWS Cloud is, why teams move to it, how security is shared between AWS and its customers, which core services solve which everyday problems, and how AWS charges for them. You do not need to write code or design architectures for it.
+
+  The exam is short and broad rather than deep, and that is exactly what makes it tricky: the questions lean on precise vocabulary, and several answers often sound right until you know how AWS itself frames the idea. Passing it also keeps it current: any Associate or Professional exam you pass later renews it.
+
+  On Astrona you prepare with multiple-choice exams weighted like the real domains and with flash cards for the terms and services that keep coming back. There are no hands-on labs for AWS: the practice is reading, recalling and answering.
+domains:
+- name: Cloud Concepts
+  weight: 24
+  description: |-
+    What the cloud gives a business and why it pays off
+    The AWS Well-Architected Framework in plain terms
+    Moving to the cloud and the economics behind it
+- name: Security and Compliance
+  weight: 30
+  description: |-
+    The shared responsibility model
+    Identity and access basics with IAM
+    Security, governance and compliance services and where to find help
+- name: Cloud Technology and Services
+  weight: 34
+  description: |-
+    Ways to deploy and work with AWS, and the global infrastructure
+    Core compute, storage, database and networking services
+    Picking the right service for common use cases, including analytics and AI
+- name: Billing, Pricing, and Support
+  weight: 12
+  description: |-
+    Pricing models and how to compare them
+    Tools for budgets, billing and cost visibility
+    Support plans and other places to get help

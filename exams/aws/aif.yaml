@@ -1,0 +1,60 @@
+# AWS Certified AI Practitioner — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-ai-practitioner/
+#          https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html
+long_name: AWS Certified AI Practitioner
+status: draft
+pass_score: 72
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: foundational
+  code: AIF-C01
+  versions:
+  - {code: AIF-C01, status: current}
+  renewed_by: [mla, aip]
+  passing_score: 700
+  score_scale: 1000
+  badge_names: ["AWS Certified AI Practitioner"]
+  questions: 65
+  duration_minutes: 90
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 100
+  url: https://aws.amazon.com/certification/certified-ai-practitioner/
+description: |-
+  The AWS Certified AI Practitioner (AIF-C01) is the foundational AWS exam for artificial intelligence. It is meant for Astronauts who use AI rather than build it: you are expected to explain how machine learning and generative AI work, recognise where they fit a business problem, and know which AWS services such as Amazon Bedrock and Amazon SageMaker AI play which part.
+
+  The questions mix concepts with judgement calls: when a foundation model is the right tool and when it is not, how to steer one with prompts or your own data, and how to use AI responsibly and securely. Many answers look reasonable on first read, so knowing the exact terms matters.
+
+  On Astrona you prepare with multiple-choice exams that follow the official domain weights and with flash cards for the vocabulary and services. There are no hands-on labs for AWS. Passing the Machine Learning Engineer – Associate or the Generative AI Developer – Professional later also renews this certification.
+domains:
+- name: Fundamentals of AI and ML
+  weight: 20
+  description: |-
+    Core AI and machine learning ideas and terms
+    Where AI fits real use cases, and where it does not
+    The life of a machine learning project from data to production
+- name: Fundamentals of GenAI
+  weight: 24
+  description: |-
+    How generative AI and foundation models work
+    What they are good at and where they fall short
+    The AWS building blocks for generative AI applications
+- name: Applications of Foundation Models
+  weight: 28
+  description: |-
+    Choosing a model and designing an application around it
+    Prompt engineering and its pitfalls
+    Fine-tuning, retrieval and judging how well a model performs
+- name: Guidelines for Responsible AI
+  weight: 14
+  description: |-
+    Fairness, bias and inclusiveness in AI systems
+    Transparency and explainability of models
+- name: Security, Compliance, and Governance for AI Solutions
+  weight: 14
+  description: |-
+    Securing AI systems and the data they use
+    Governance and compliance for AI workloads

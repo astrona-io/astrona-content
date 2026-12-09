@@ -1,0 +1,64 @@
+# AWS Certified Machine Learning Engineer – Associate — public exam definition.
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
+#          https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/machine-learning-engineer-associate-02.html
+#          https://docs.aws.amazon.com/aws-certification/latest/machine-learning-engineer-associate-02/mla-02-comparison.html
+# Prepares for MLA-C02, the only version in AWS's exam guides and the only one English candidates
+# can take: MLA-C01 in English ended 2026-09-28 (it stays in Japanese, Korean and Simplified Chinese
+# until MLA-C02 is generally available). MLA-C02 is in beta since 2026-09-29 (beta: 170 minutes,
+# 85 questions, 75 USD). questions/duration/price below are the standard Associate exam: 65 questions
+# (50 scored, 15 unscored) per the guide. When AWS announces general availability, set the MLA-C02
+# version status to current (and recheck duration and price).
+long_name: AWS Certified Machine Learning Engineer - Associate
+status: draft
+pass_score: 72
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: associate
+  code: MLA-C02
+  versions:
+  - {code: MLA-C01, until: 2026-09-28, status: retired}
+  - {code: MLA-C02, since: 2026-09-29, status: beta}
+  renewed_by: [aip]
+  passing_score: 720
+  score_scale: 1000
+  badge_names: ["AWS Certified Machine Learning Engineer - Associate"]
+  questions: 65
+  duration_minutes: 130
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 150
+  url: https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/
+description: |-
+  The AWS Certified Machine Learning Engineer – Associate is for Astronauts who take models from a notebook to production on AWS. It covers preparing data, training and tuning models, deploying and orchestrating them with SageMaker AI and related services, and then monitoring, securing and keeping costs in check once they serve real traffic.
+
+  The current version is MLA-C02, which adds much more on foundation models, retrieval and agents than MLA-C01 did; it is in beta while AWS finalizes it. The questions in both are scenario-based and weigh accuracy against latency, cost and operational effort.
+
+  On Astrona you prepare with multiple-choice exams that follow the official domains and with flash cards for algorithms, metrics and services. There are no hands-on labs for AWS. Passing the Generative AI Developer – Professional later renews this certification.
+domains:
+- name: Data Preparation for ML and AI
+  weight: 28
+  description: |-
+    Collecting and storing data
+    Data transformation, feature engineering and pre-processing
+    Validating data quality and managing bias
+- name: ML Model and Foundation Model (FM) Development
+  weight: 24
+  description: |-
+    Choosing modelling approaches for ML and AI solutions
+    Training, fine-tuning and customizing models
+    Analyzing and evaluating the performance of ML and AI systems
+- name: Deployment and Orchestration of ML and AI Workflows
+  weight: 24
+  description: |-
+    Managing deployment infrastructure for ML and AI model types
+    Provisioning and configuring resources for ML and AI workloads
+    Automated orchestration and CI/CD pipelines for MLOps and AI workloads
+- name: Operating, Monitoring, and Securing ML and AI Solutions
+  weight: 24
+  description: |-
+    Monitoring model inference and performance
+    Optimizing and managing infrastructure costs and performance
+    Securing ML and AI workloads and model endpoints

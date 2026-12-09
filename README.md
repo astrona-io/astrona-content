@@ -8,7 +8,8 @@ top-level folder:
   `/landscape/apache`, …) and the certification paths (`/kubestronaut`,
   `/golden-kubestronaut`, `/neuronaut`);
 - **knowledge hub**: the sections, topics and articles under `/knowledge-hub`;
-- **exams**: each exam's public definition (`/exams/<name>`) — name, description,
+- **exams**: each exam's public definition (`/exams/<name>`, or `/exams/<provider>/<name>` for a
+  cloud provider such as `/exams/aws/saa`) — name, description,
   pass score and its domains with their weights. Never the questions: question
   banks stay private;
 - **courses**: the course catalogue, its sections and lessons (empty for now).
@@ -44,7 +45,7 @@ content sync service's `KINDS` registry (folder → parser → owning service).
 ## A page
 
 ```yaml
-kind: certification_path        # or: landscape
+kind: certification_path        # or: landscape, cloud_provider
 title: Kubestronaut Path
 status: published               # draft pages are not shown
 sort_order: 0                   # order among pages of the same kind
@@ -60,6 +61,11 @@ entries:                        # the cards, in order
     href: /exams/kcna
     icon_url: /certs/kcna.png
     detail: Start with cloud native fundamentals …
+  - name: AWS Certified Cloud Practitioner   # on a cloud_provider page
+    short_name: CLF-C02         # the current exam code
+    group: Foundational         # the level heading the card sits under
+    href: /exams/aws/clf
+    detail: The starting point, covering cloud concepts …
   - name: FluxCD               # on a landscape
     status: upcoming            # renders "Upcoming" instead of a link
 ```
@@ -72,6 +78,17 @@ Linux Foundation) sets
 [`schema/program-page.schema.json`](schema/program-page.schema.json); editors
 that understand JSON Schema (VS Code with the YAML extension, JetBrains) can use
 it for completion.
+
+The three kinds:
+
+- `certification_path` — a programme title made of exams (Kubestronaut).
+- `landscape` — a project map with links into courses and the knowledge hub.
+- `cloud_provider` — every certification of one cloud (Amazon Web Services),
+  entries in level order with a `group` per level (Foundational, Associate,
+  Professional, Specialty, Business), `short_name` set to the current exam
+  code. Like certification paths, published cloud provider pages are listed on
+  the `/exams` index. List only live certifications: a retired one stays an
+  archived exam file (below), never an entry.
 
 ### How the sync matches things
 
@@ -140,7 +157,9 @@ A block whose first line is that comment is shown as plain text.
 ## Exams
 
 ```yaml
-# exams/kubestronaut/kcna.yaml — the file name is the exam's URL (/exams/kcna)
+# exams/kubestronaut/kcna.yaml — the file name is the exam's URL (/exams/kcna). Exams in a
+# group folder that is also a cloud_provider program page get the folder as prefix:
+# exams/aws/saa.yaml is /exams/aws/saa. File names stay unique across all groups.
 long_name: Kubernetes and Cloud Native Associate
 status: in_test            # draft | in_test | published | archived | deprecated | unpublished
 pass_score: 75
@@ -153,9 +172,44 @@ domains:                    # in display order; weights must add up to 100
 ```
 
 Domains are matched by name: questions and course sections point at them, so
-renaming a domain replaces it — and the sync refuses to remove a domain that
-questions still use. An exam removed from here that has attempts or questions
-is archived, not deleted.
+renaming a domain replaces it. A domain removed from the file that questions
+still use is marked inactive, not deleted: its questions keep their history but
+are no longer drawn. Adding a domain with the same name back reactivates it. An
+exam removed from here that has attempts or questions is archived, not deleted.
+
+### Exam status
+
+| Status | Public page | Practice, exams, flash cards | Lists and sitemap |
+| --- | --- | --- | --- |
+| `draft`, `unpublished` | 404 (unless the site shows draft content) | no | no |
+| `in_test`, `published` | yes | yes | yes |
+| `deprecated` | yes, with a "Retires on <date>" banner | yes | yes |
+| `archived` | yes, with a "Retired" banner, `noindex` | no new ones | no |
+
+`deprecated` needs `certification.retires_on`, the last day the provider offers
+the exam. Once that day has passed, set `status: archived`. An archived exam
+file stays so Astronauts who hold the certification keep credit for it until it
+expires; it is matched by `certification.badge_names`.
+
+### When the provider changes the exam
+
+A new exam version is the same certification: keep the file and its slug, and
+a certification earned on any version counts. Example, SAA-C03 to SAA-C04:
+
+1. Set `certification.code: SAA-C04`.
+2. In `certification.versions`, give SAA-C03 its `until` date and
+   `status: retired`, and add `{code: SAA-C04, since: <first day>, status: current}`.
+   A version still in beta is `status: beta` and does not become `code` yet.
+3. Update `domains` to the new exam guide. Domains you remove that questions
+   still use become inactive (above); new ones start empty.
+
+When the provider retires the certification itself, set `status: deprecated`
+with `retires_on` while it can still be taken, then `archived`. If the
+provider points holders to a different certification, set
+`certification.successor` to that exam's slug (only on a deprecated or archived
+exam): the profile then shows "Successor: <name> (<code>)". A **rename** is not
+a successor: SysOps Administrator became CloudOps Engineer under the same
+`soa.yaml`, with the old name kept in `badge_names` so holders still match.
 
 ### Certification facts (`certification`)
 
@@ -179,7 +233,31 @@ certification:
   url: https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/
 ```
 
-`schema/exam-certification.schema.json` is the block's shape.
+A provider with levels, exam codes and versions (AWS) adds:
+
+```yaml
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: associate                 # foundational | associate | professional | specialty | business
+  code: SOA-C03                    # the current exam code; must be one of versions
+  versions:                        # oldest first
+    - {code: SOA-C02, until: 2025-09-29, status: retired}
+    - {code: SOA-C03, since: 2025-09-30, status: current}   # current | beta | retired
+  retires_on: 2026-12-31           # last exam day of a retiring certification (deprecated)
+  successor: dea                   # slug replacing a retired certification (archived/deprecated only)
+  renewed_by: [dop]                # exams whose pass also renews this one
+  passing_score: 720               # the provider's own passing score…
+  score_scale: 1000                # …on this scale (Astrona's pass_score is separate)
+  badge_names:                     # official name(s), current first, then former names
+    - AWS Certified CloudOps Engineer - Associate
+    - AWS Certified SysOps Administrator - Associate
+  delivery: [test_center, online_proctored]   # one value or a list
+```
+
+The validator checks that version codes are unique, `code` is among them,
+`renewed_by` and `successor` name exam files, and a deprecated exam has
+`retires_on`. `schema/exam-certification.schema.json` is the block's shape.
 
 ### Hands-on exams (`lab_exam`)
 

@@ -1,0 +1,24 @@
+# AWS Certified Data Analytics – Specialty — public exam definition (retired).
+# Kept so Astronauts who hold it keep credit for it; no new practice, exams or flash cards.
+# Question banks are not here and never will be: this repository is public.
+# Source: https://aws.amazon.com/blogs/training-and-certification/aws-certification-retirements-and-launches/
+#         (30 Jan 2024: retiring in April 2024, last retake by April 8; credentials stay active three
+#         years from the date earned; the retirement is framed by the launch of Data Engineer – Associate)
+#         https://aws.amazon.com/blogs/training-and-certification/feb-2024-new-offerings/ (retired April 9, 2024)
+# The certification page and exam guide are gone, so exam code, length, price and domains are left out.
+long_name: AWS Certified Data Analytics - Specialty
+status: archived
+pass_score: 75
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: specialty
+  retires_on: 2024-04-08
+  successor: dea
+  badge_names: ["AWS Certified Data Analytics - Specialty"]
+  validity_years: 3
+description: |-
+  The AWS Certified Data Analytics – Specialty was retired by AWS in April 2024; the last exams were taken on 8 April 2024. Astronauts who earned it keep it active for three years from the day they passed, and it still counts on Astrona for that time.
+
+  AWS replaced its data specialties with the AWS Certified Data Engineer – Associate. If you are working towards a data certification on AWS today, that is the one to prepare for.

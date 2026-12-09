@@ -4,7 +4,10 @@
   "description": "The `certification` block of an exam (exams/<group>/<exam>.yaml): the real certification's facts, taken from the provider's official pages and shown on the exam page. The pass score is the exam's own `pass_score`.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["provider", "type"],
+  "required": [
+    "provider",
+    "type"
+  ],
   "properties": {
     "provider": {
       "type": "string",
@@ -13,8 +16,87 @@
       "description": "Who issues the certification (\"Linux Foundation\")."
     },
     "type": {
-      "enum": ["multiple_choice", "performance_based"],
+      "enum": [
+        "multiple_choice",
+        "performance_based"
+      ],
       "description": "multiple_choice: one correct answer out of several. performance_based: hands-on tasks in a live environment."
+    },
+    "level": {
+      "enum": [
+        "foundational",
+        "associate",
+        "professional",
+        "specialty",
+        "business"
+      ],
+      "description": "The provider's level for the certification. The site groups a cloud provider's exams by it."
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9-]*$",
+      "maxLength": 40,
+      "description": "The provider's current exam code (\"SAA-C03\"). Shown instead of the upper-cased file name when set. When `versions` is set, this code must be one of them."
+    },
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Optional history of the exam's versions, newest last. A version change: set `code` to the new code, add the version here, update the domains.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z0-9][A-Z0-9-]*$",
+            "maxLength": 40,
+            "description": "The version's exam code."
+          },
+          "since": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "First exam day of this version (YYYY-MM-DD)."
+          },
+          "until": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Last exam day of this version (YYYY-MM-DD)."
+          },
+          "status": {
+            "enum": [
+              "current",
+              "beta",
+              "retired"
+            ],
+            "description": "current: the version you book today. beta: a new version in its beta period. retired: no longer offered."
+          }
+        }
+      }
+    },
+    "retires_on": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "The whole certification retires: its last exam day (YYYY-MM-DD). Required when the exam's status is deprecated; the page shows \"Retires on <date>\"."
+    },
+    "renewed_by": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      },
+      "description": "Exam slugs (file names under exams/) whose pass also renews this certification, besides passing its own latest version."
+    },
+    "successor": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "description": "Exam slug of the different certification that replaces this retired one (for example das -> dea). Only on an archived or deprecated exam. A rename of the same certification is not a successor: keep one file and list the old name in badge_names."
     },
     "questions": {
       "type": "integer",
@@ -31,8 +113,26 @@
       "minimum": 1
     },
     "delivery": {
-      "enum": ["online_proctored"],
-      "description": "How the exam is taken. Defaults to online_proctored."
+      "description": "How the exam is taken: one value or a list of them. online_proctored: from home under a remote proctor. test_center: at a testing centre (Pearson VUE and the like). Defaults to online_proctored.",
+      "oneOf": [
+        {
+          "enum": [
+            "online_proctored",
+            "test_center"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "enum": [
+              "online_proctored",
+              "test_center"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      ]
     },
     "retakes": {
       "type": "integer",
@@ -54,6 +154,26 @@
       "pattern": "^https://",
       "maxLength": 500,
       "description": "The provider's page for the certification."
+    },
+    "passing_score": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "The provider's scaled passing score (720). Not the exam's own `pass_score`, which is Astrona's practice pass percentage."
+    },
+    "score_scale": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The top of the provider's score scale (1000), so passing_score reads as 720 / 1000."
+    },
+    "badge_names": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "description": "The names a badge partner (Credly, certification directories) lists this certification under, including former names. Used to match an Astronaut's imported certification to this exam."
     }
   }
 }

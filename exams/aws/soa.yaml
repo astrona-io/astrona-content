@@ -1,0 +1,63 @@
+# AWS Certified CloudOps Engineer – Associate — public exam definition.
+# Formerly AWS Certified SysOps Administrator – Associate (SOA-C02).
+# Question banks are not here and never will be: this repository is public.
+# Sources: https://aws.amazon.com/certification/certified-cloudops-engineer-associate/
+#          https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html
+#          https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-comparison.html
+long_name: AWS Certified CloudOps Engineer - Associate
+status: draft
+pass_score: 72
+max_breaks: 3
+certification:
+  provider: Amazon Web Services
+  type: multiple_choice
+  level: associate
+  code: SOA-C03
+  versions:
+  - {code: SOA-C02, until: 2025-09-29, status: retired}
+  - {code: SOA-C03, since: 2025-09-30, status: current}
+  renewed_by: [dop]
+  passing_score: 720
+  score_scale: 1000
+  badge_names: ["AWS Certified CloudOps Engineer - Associate", "AWS Certified SysOps Administrator - Associate"]
+  questions: 65
+  duration_minutes: 130
+  delivery: [test_center, online_proctored]
+  validity_years: 3
+  price_usd: 150
+  url: https://aws.amazon.com/certification/certified-cloudops-engineer-associate/
+description: |-
+  The AWS Certified CloudOps Engineer – Associate (SOA-C03) is the operations certification for AWS, and the successor of the SysOps Administrator – Associate. It is for Astronauts who keep workloads running day to day: monitoring and logging, recovering from failure, deploying and automating with infrastructure as code, enforcing security and compliance, and running the network.
+
+  Expect scenarios where something has gone wrong or needs to change with as little effort and risk as possible: an alarm that should have fired, a backup that has to be restorable, a stack that drifted. The best answer is usually the one that automates the fix instead of doing it by hand.
+
+  On Astrona you prepare with multiple-choice exams that follow the five official domains and with flash cards for metrics, services and operational patterns. There are no hands-on labs for AWS. Passing the DevOps Engineer – Professional later renews this certification.
+domains:
+- name: Monitoring, Logging, Analysis, Remediation, and Performance Optimization
+  weight: 22
+  description: |-
+    Collecting metrics and logs and alarming on them
+    Finding and automatically fixing problems
+    Tuning compute, storage and database performance and cost
+- name: Reliability and Business Continuity
+  weight: 22
+  description: |-
+    Scaling and elasticity
+    Highly available, fault-tolerant workloads
+    Backup, restore and disaster recovery
+- name: Deployment, Provisioning, and Automation
+  weight: 22
+  description: |-
+    Provisioning and maintaining resources with infrastructure as code
+    Automating routine operations and changes
+- name: Security and Compliance
+  weight: 16
+  description: |-
+    Identity and access policies and their enforcement
+    Protecting data and infrastructure, and meeting compliance rules
+- name: Networking and Content Delivery
+  weight: 18
+  description: |-
+    Setting up VPCs and connectivity
+    DNS and content delivery
+    Troubleshooting network problems
