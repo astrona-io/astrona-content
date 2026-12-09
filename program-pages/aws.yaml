@@ -93,11 +93,6 @@ entries:
   group: Specialty
   href: /exams/aws/scs
   detail: Detection, incident response, identity, data protection and governance in depth.
-- name: AWS Certified Advanced Networking - Specialty
-  short_name: ANS-C01
-  group: Specialty
-  href: /exams/aws/ans
-  detail: AWS and hybrid networking at scale. Retiring on 31 December 2026.
 - name: AWS Certified AI Business Strategist
   short_name: AIB-C01
   group: Business

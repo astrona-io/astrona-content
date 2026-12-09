@@ -1,10 +1,11 @@
 # AWS Certified Advanced Networking – Specialty — public exam definition.
-# Retiring: the last day to take the exam is 2026-12-31. After that, set status: archived.
+# Retiring: the last day to take the exam is 2026-12-31. Archived already: Astrona does not cover it
+# before it retires, so the page stays only for holders (credit on profiles), with no practice.
 # Question banks are not here and never will be: this repository is public.
 # Sources: https://aws.amazon.com/certification/certified-advanced-networking-specialty/
 #          https://docs.aws.amazon.com/aws-certification/latest/advanced-networking-specialty-01/advanced-networking-specialty-01.html
 long_name: AWS Certified Advanced Networking - Specialty
-status: deprecated
+status: archived
 pass_score: 75
 max_breaks: 3
 certification:
