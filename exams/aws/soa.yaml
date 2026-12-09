@@ -5,7 +5,7 @@
 #          https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03.html
 #          https://docs.aws.amazon.com/aws-certification/latest/sysops-administrator-associate-03/sysops-administrator-associate-03-comparison.html
 long_name: AWS Certified CloudOps Engineer - Associate
-status: draft
+status: in_test
 pass_score: 72
 max_breaks: 3
 certification:

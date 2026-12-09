@@ -7,7 +7,7 @@
 # post-beta length; recheck both when the beta ends. Neither page states a validity period;
 # validity_years: 3 is from https://aws.amazon.com/certification/recertification/ (renewal adds 3 years).
 long_name: AWS Certified AI Business Strategist
-status: draft
+status: in_test
 pass_score: 72
 max_breaks: 3
 certification:

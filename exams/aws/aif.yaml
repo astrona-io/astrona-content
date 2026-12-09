@@ -3,7 +3,7 @@
 # Sources: https://aws.amazon.com/certification/certified-ai-practitioner/
 #          https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01.html
 long_name: AWS Certified AI Practitioner
-status: draft
+status: in_test
 pass_score: 72
 max_breaks: 3
 certification:
